@@ -1,0 +1,24 @@
+{
+ "checked":"2026-12-19 22:57 SGT",
+ "index":"5.1",
+ "groups":{
+ "Kimi":["Kimi K3.1 Pro","kimi-k3-1-pro",null,{"Max":[43,38.2]}],
+ "Sol":["GPT-6.2 Sol","gpt-6-2-sol",[50,2.5,250],{"Medium":[48,4.5],"High":[51,6.3],"XHigh":[52,7.4]}],
+ "Astra":["GPT-6.3 Astra","gpt-6-3-astra",[200,10,1000],{"Low":[39,1.3],"Medium":[54,3]}],
+ "Luna":["GPT-6 Luna","gpt-6-luna",[2.5,0.25,12.5],{"Low":[9,0.5],"Medium":[16,3.4],"High":[19,5.4],"XHigh":[21,7.1],"Max":[24,10.6]}]
+ },
+ "tasks":[
+ ["日常与长文","Kimi","Max","额度充足，先用 Kimi","读长文、整合资料、写初稿。赶时间或需要修改代码时，切到 Sol Medium。"],
+ ["复杂编程","Sol","High","跨文件修改，选 Sol High","先让 Kimi 梳理调用链，再交给 Sol 改代码、跑测试。XHigh 仅多 1 分，留给返工时用。"],
+ ["疑难攻坚","Astra","Medium","卡在根因时，升级到 Astra","带上最小复现、失败日志和已排除的假设。定位后切回 Sol 实现，控制额度。"],
+ ["批量处理","Luna","Low","重复的小任务，交给 Luna","适合分类、字段提取与格式转换。先抽样验收，规则较多就升到 Medium。"]
+ ],
+ "watch":[["DeepSeek V4.1 Flash 1214","deepseek-v4-1-flash","High 36 分 · 耗时待补 ｜ Max 38 分 · 16.8 分钟","订阅未确认。官方发布的是 1214，1204 未核实。","https://api-docs.deepseek.com/news/news261214/"]],
+ "links":{
+ "AA v5.1 方法":"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+ "Plus 模型选择":"https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+ "Codex 费率":"https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+ "API 独立定价":"https://openai.com/api/pricing/",
+ "Kimi 发布说明":"https://www.kimi.com/en/blog/kimi-k3-1-pro"
+ }
+}

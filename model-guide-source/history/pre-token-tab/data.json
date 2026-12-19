@@ -1,0 +1,154 @@
+{
+ "checked":"2026-12-20 04:20 SGT",
+ "index":"5.1",
+ "plans":{"plus":"ChatGPT Plus","kimi":"Kimi Plus 及以上","google":"Google AI Plus","googlepro":"Google AI Pro 及以上","claude":"Claude Pro","max":"Claude Max / Ultra","deep":"DeepSeek API"},
+ "subscriptions":{
+  "opencode":{
+   "name":"OpenCode","sources":["OpenCode 套餐","用量与地区","OpenCode 模型"],"report":"opencode",
+   "rule":"5 小时窗口从首次使用开始，占月额 20%。周额为 50%，每周一新加坡时间 08:00 重置。月额跟随账单周期。打开 Use balance 后，超额会扣工作区余额。",
+   "access":"适合 OpenCode 或兼容的编程助手。使用 DeepSeek 需工作区允许 Global 地区。请在 Console 的 Go 页面查看用量，选标准版 deepseek-v4.1-flash。Fast 限时供应，未核实独立包月额度。",
+   "tiers":{
+    "go":{"title":"Go","fee":10,"flash":[20,50,100],"requests":43300,"fast":null,"pro":15,"source":"OpenCode 套餐"},
+    "plus":{"title":"Go Plus","fee":40,"flash":[40,100,200],"requests":86700,"fast":null,"pro":60,"source":"OpenCode 套餐"}
+   }
+  },
+  "command":{
+   "name":"Command Code","sources":["Command 月费","Command 额度","Command GOAT"],"report":"command",
+   "rule":"5 小时和 7 天窗口分别从首次请求起算。用 /usage 查重置时间。超出窗口且有按量余额时，会先扣余额。Flash 加量优惠可能变更，另收支付手续费。",
+   "access":"Go 的内含额度只用于官方 CLI、桌面端和 VS Code 插件。GOAT 起可用 Provider API 接入第三方工具。MOAT 是另一种按量付费的折扣会员，不能把折扣叠加到包月额度上。",
+   "tiers":{
+    "go":{"title":"Go","fee":1,"flash":[3,6,10],"requests":7690,"fast":6,"pro":6,"source":"Command Go"},
+    "goat":{"title":"GOAT","fee":10,"flash":[20,50,100],"requests":51300,"fast":45,"pro":20,"source":"Command GOAT"},
+    "pro":{"title":"Pro","fee":20,"flash":[22,55,110],"requests":56400,"fast":55,"pro":30,"source":"Command Pro"},
+    "max10":{"title":"Max 10×","fee":100,"flash":[45,90,150],"requests":115000,"fast":150,"pro":150,"source":"Command Max"},
+    "max20":{"title":"Max 20×","fee":200,"flash":[90,180,300],"requests":230000,"fast":300,"pro":300,"source":"Command Max"}
+   }
+  }
+ },
+ "groups":{
+  "Sol":["GPT-6.2 Sol","gpt-6-2-sol",[50,2.5,250],{"Low":[36,2.4],"Medium":[48,4.5],"High":[51,6.3],"XHigh":[52,7.4],"Max":[54,12]}],
+  "Astra":["GPT-6.3 Astra","gpt-6-3-astra",[200,10,1000],{"Low":[39,1.3],"Medium":[54,3],"High":[58,5.1],"XHigh":[59,7.3],"Max":[61,16.3]}],
+  "Helium":["Gemini Helium","gemini-helium",null,{"Minimal":[21,0.8],"Low":[25,1],"Medium":[40,2.9],"High":[50,6.4],"XHigh":[55,10.8]}],
+  "Neon":["Gemini 4 Neon","gemini-4-neon",null,{"Low":[39,3.5],"Medium":[51,7.8],"High":[57,14.1],"XHigh":[59,20.9]}],
+  "Opus":["Claude Opus 5.5","claude-opus-5-5",null,{"Low":[32,3.6],"Medium":[45,8.2],"High":[48,11.3],"XHigh":[54,18.8],"Max":[55,28.8]}],
+  "Fable":["Claude Fable 5.2","claude-fable-5-2",null,{"Low":[51,7],"Medium":[54,8.4],"High":[58,18.6],"XHigh":[59,30.3],"Max":[62,51.2]}],
+  "K28":["Kimi K2.8 Preview",null,null,{"Low":[null,null],"High":[null,null],"Max":[null,null]}],
+  "Kimi":["Kimi K3.1 Pro","kimi-k3-1-pro",null,{"未标档":[43,38.2]}],
+  "Flash":["DeepSeek V4.1 Flash 1214","deepseek-v4-1-flash",null,{"High":[36,null],"Max":[38,16.8]}],
+  "Luna":["GPT-6 Luna","gpt-6-luna",[2.5,0.25,12.5],{"Low":[9,0.5],"Medium":[16,3.4],"High":[19,5.4],"XHigh":[21,7.1],"Max":[24,10.6]}]
+ },
+ "tasks":[
+  ["日常与长文","先列出处和要点，再按大纲写。材料互相矛盾时，单独复核有分歧的段落。",["Sol","Helium","K28","Opus","Neon","Kimi","Astra","Flash","Fable","Luna"]],
+  ["复杂编程","先圈定涉及的文件和回归测试。按模块改动，避免每轮都重新读取整个仓库。",["Sol","Opus","Kimi","Neon","Astra","Fable","Helium","Flash","K28","Luna"]],
+  ["疑难攻坚","附最小复现、失败日志和已排除的原因。找到根因后，另开短会话完成修复。",["Astra","Fable","Neon","Opus","Kimi","Sol","Helium","Flash","K28","Luna"]],
+  ["多份资料对照","给材料编号，逐条列出冲突、证据位置和缺失信息。优先复核影响决策的数字。",["Neon","Astra","Kimi","Opus","Sol","K28","Helium","Fable","Flash","Luna"]],
+  ["批量处理","先跑 10 条样本，核对格式、漏项和实际扣量。把不确定的记录单独交给强模型。",["Luna","Helium","Flash","K28","Sol","Opus","Kimi","Neon","Astra","Fable"]]
+ ],
+ "profiles":{
+  "Sol":{
+   "access":["plus"],"level":"Medium","use":"日常写作、改代码、跑测试","cost":"Plus $20/月 · Codex 约 17–180 条 / 5 小时",
+   "advice":"多轮修改先用 Medium，跨文件重构再升 High。High 到 XHigh 只多 1 分，每题多约 1.1 分钟。",
+   "quota":"Codex 本地消息的官方估计。还受周额度限制，云端任务可能更费。Plus 正逐步与 ChatGPT 共享用量。",
+   "reports":["codex"],"sources":["Plus 月费","Codex 用量","模型与档位","额度规则"],"api":[2,10]
+  },
+  "Astra":{
+   "access":["plus"],"level":"Medium","use":"排查根因、交叉验证报告","cost":"Plus $20/月 · Codex 约 18–150 条 / 5 小时",
+   "advice":"先用 Medium 验证棘手假设。同为 54 分，Astra Medium 每题约 3 分钟，Sol Max 约 12 分钟。更高档位看账户权限。",
+   "quota":"官方范围只指 Codex 本地消息，另有周限。相同 token 组合下加购 credits 费率是 Sol 的 4 倍，套餐内扣量不能套用这个倍数。",
+   "reports":["codex","astra"],"sources":["Plus 月费","Codex 用量","模型与档位","额度规则"],"api":[8,40]
+  },
+  "Helium":{
+   "access":["google","googlepro"],"level":"Medium","use":"会议纪要、批量归类、快速迭代","cost":"AI Plus $4.99/月 · 5 小时和周限",
+   "advice":"12 月 18 日发布。适合高频短任务，先用 Low 或 Medium。免费聊天的 Auto 也可能选用轻量模型，手选 Helium 需 Plus 起。",
+   "quota":"Gemini 应用按算力扣量。AI Plus 约为免费标准额度的 2 倍。长对话、工具和推理深度都影响消耗，未见每次固定比例。",
+   "reports":["helium"],"sources":["Helium 发布","Gemini 模型","Gemini 限额","Google 月费"],"api":[1.5,7.5]
+  },
+  "Neon":{
+   "access":["googlepro"],"level":"High","use":"多文档分析、复杂方案比较","cost":"AI Pro $19.99/月 · 5 小时和周限",
+   "advice":"应用中称 Gemini Neon。多步分析可选 High，比 Helium High 高 7 分，每题多约 7.7 分钟。简单改写可留给 Helium。",
+   "quota":"AI Pro 约为免费标准额度的 4 倍。和 Helium 共用 Gemini 应用额度。高档推理更费，未见稳定的跨模型倍率。",
+   "reports":["neon"],"sources":["Gemini 模型","Gemini 限额","Google 月费"],"api":[3,15]
+  },
+  "Opus":{
+   "access":["claude","max"],"level":"High","use":"架构取舍、多文件重构、代码审查","cost":"Pro $20/月 · 5 小时和周限",
+   "advice":"适合需要读懂现有工程再改代码的任务。先产出修改计划和测试点，限制并行代理数，减少重复读库。",
+   "quota":"Claude 与 Claude Code 共享限额。Max $100/月，5 小时和每周额度均为 Pro 的 5 倍。长上下文和多代理会加快消耗。",
+   "reports":["opus","claude"],"sources":["Claude 月费","Claude Pro 限额","Claude Code 用量","Opus 发布"],"api":[4,20]
+  },
+  "Fable":{
+   "access":["max"],"level":"High","use":"困难工程问题、长程研究验证","cost":"Pro 需另付 · Max 起可用周额的 50%",
+   "advice":"适合更便宜的模型反复失败、结果可验证的任务。High 到 Max 提升 4 分，平均每题多等 32.6 分钟。",
+   "quota":"常规规则下 Pro 需另用付费 credits，不计入推荐。Max $100/月、Ultra $200/月，Fable 系列合计最多占周额度的一半，用完切回 Opus 或另付费。促销另计。",
+   "reports":["claude","fable"],"sources":["Fable 规则","Claude 月费","Fable 发布"],"api":[8,40]
+  },
+  "K28":{
+   "access":["kimi"],"level":"Low","use":"长文初筛、代码补全、小改动","cost":"Plus ¥99/月 · 5 小时和月限",
+   "advice":"Kimi Code 的 Plus 即支持最高 1M 上下文，适合先定位相关段落。常规开发先试 Low，再按结果升 High。未核实同版 AA 分数或同名官方 API 单价。",
+   "quota":"Kimi Code 有 5 小时滚动窗口，与其他会员功能共享月额度。可用 /usage 查余量。暂无当前套餐对 K3.1 Pro 的固定扣量倍数。",
+   "reports":["allegro"],"sources":["Kimi 套餐","Kimi 模型","Kimi API"],"api":null
+  },
+  "Kimi":{
+   "access":["kimi"],"level":"未标档","use":"大型代码库、依赖分析、长文综合","cost":"Plus ¥99/月 · 高速版约 2 倍扣量",
+   "advice":"用标准版处理复杂依赖，先限定目录。仅支持思考模式，默认 High。AA 主表没有标出档位，不能把 43 分归给 High 或 Max。",
+   "quota":"Kimi Code 有 5 小时滚动窗口和共享月额。1M 上下文及 Highspeed 需 Pro（¥199/月）起。高速版输出约快 2–3 倍，额度约耗 2 倍。",
+   "reports":["k31","allegro"],"sources":["Kimi 套餐","Kimi 模型","Kimi API"],"api":[2,10]
+  },
+  "Flash":{
+   "access":["deep","opencode","command"],"level":"High","use":"批量调用工具、兼容性修复、原型","cost":"API 每百万输入 $0.15–0.30 · 峰外半价",
+   "advice":"1214 加强了多步工具调用。适合可自动验收的重复任务。复杂界面建议逐屏检查，长输出要设预算。",
+   "quota":"官方 API 的 deepseek-flash 对应 1214。每百万输出高峰 $1.20、峰外 $0.60。新加坡时间周一至五 09–12 时、14–18 时为高峰，中国法定节假日除外。OpenCode 和 Command Code 另有包月额度，见上方订阅对照。",
+   "reports":["flash"],"sources":["1214 发布","DeepSeek 费率"],"api":[0.3,1.2],"offPeak":[0.15,0.6]
+  },
+  "Luna":{
+   "access":["plus"],"level":"Low","use":"字段提取、标签、格式转换","cost":"Plus $20/月 · Codex 约 350–3,000 条 / 5 小时",
+   "advice":"用于规则清楚、结果能自动检查的短任务。遇到歧义时抽出难例复核。",
+   "quota":"官方估计仅适用于 Plus 的 Codex 本地消息，另有周限。未核实可与 Sol 直接比较的用户样本。",
+   "reports":[],"sources":["Plus 月费","Codex 用量","额度规则"],"api":[0.1,0.5]
+  }
+ },
+ "reports":{
+  "opencode":["12/17–18 · OpenCode Go 讨论","一名用户反馈速度低于 100 token/秒。另一名用户称当天并行运行数十个代理，用 1214 时周用量已到 70%。两人未提供可对照的任务和缓存数据。","https://www.reddit.com/r/DeepSeek/comments/1ymxu6c/is_opencode_go_worth_it_to_use_deepseek/"],
+  "command":["09/18 · Command GOAT 旧版实测","一名用户称订阅实付 $10.87，连续约五天分时段使用 DeepSeek V4.1。另一人提到晚间使用约 9 亿 token、用量显示 16%，窗口及缓存占比不明。帖子早于 1214，不能据此估算当前可用量。","https://linux.do/t/topic/2918797"],
+  "codex":["12/12 · Plus 同题对照","同一提示处理 10 万条营销记录并做看板，各跑 Medium 5 分钟。Sol 和 Astra 都完成 13 项，5 小时余量分别降 2 和 4 个百分点，周余量都降 1 个点。单次读数有取整误差。","https://www.reddit.com/r/codex/comments/1yj0nph/i_tested_astra_63_vs_sol_62_at_medium_thinking/"],
+  "astra":["12/17 · 开发者社区","一位重度用户感觉首发几天后扣量加快，未提供对照记录。帖子讨论的 3 倍用量以 6.2 Astra 为基准，不能套到 Sol 上。","https://community.openai.com/t/what-does-permanent-3x-usage-actually-mean-in-codex/1434789"],
+  "neon":["12/18 · Google AI Pro","一位开发者在已有网页项目中让 Neon 微调一次界面，约耗 5 小时额度的 10%。原帖称近期波动很大，未控制上下文长度。","https://www.reddit.com/r/GeminiAI/comments/1ynoblr/sudden_increase_in_usage_consumption/"],
+  "helium":["12/19 · Gemini 用户回帖","一位用户称 Helium 较低档也观察到周额度下降 1 个点。未说明套餐和请求数，不能与同帖 Neon 的 5 小时读数相除。","https://www.reddit.com/r/GeminiAI/comments/1ynoblr/sudden_increase_in_usage_consumption/"],
+  "opus":["12/11–15 · Claude Code","有 Team 用户称 Opus Medium 半小时用完 5 小时额度，周额降 17 个点。另有人用 5.5 High 做了一天项目仍未触限。两人环境不同，前者未注明小版本。","https://www.reddit.com/r/ClaudeCode/comments/1ydq3ie/anyone_else_hitting_claudes_usage_limits_much/"],
+  "claude":["11/10 · Pro 首发活动期间","两段时长相近的会话中，Opus 5.5 High 用了 5 小时额度的 91%，Fable 5.2 Medium 用了 68%。工作量和推理档不同，不能据此断定哪个更省，也不能沿用当时的 Pro 权益。","https://www.reddit.com/r/ClaudeCode/comments/1xt1eo1/psa_for_pro_users_trying_fable_this_week_it_uses/"],
+  "fable":["12/17 · Ultra 用户回帖","用户估计一次繁忙的 Fable 会话约耗周额 3–5%，并提醒检查并行子任务。未说明小版本和任务规模。","https://www.reddit.com/r/ClaudeCode/comments/1ymz3k7/limit_cuts/"],
+  "allegro":["10/25 · 旧版 Allegro 单账户","按作者拟合的 5 小时扣量系数，同量未缓存输入下 K3.1 Pro 约为 K2.8 的 1.40 倍，同量输出约 1.13 倍。作者隔天就测到系数变化，仅供旧版参考，无法推算新版月额。","https://linux.do/t/topic/3070992"],
+  "k31":["12/06 · Kimi Plus","一位用户用 K3.1 Pro 做了几次仓库理解任务后，月用量显示已用 14%。未给起始读数、仓库规模和调用次数。","https://www.reddit.com/r/kimi/comments/1yej3fu/kimi_k31_pro_quotausage_consumption_for_coding/"],
+  "flash":["12/14 · LINUX DO","作者让 1214 搜集资料并制作简单幻灯片，用时 16 分钟、花费 ¥1.36，成品没有动画，执行方式也偏离要求。未列账单明细，仅作单次案例。","https://linux.do/t/topic/3361350"]
+ },
+ "links":{
+  "OpenCode 套餐":"https://opencode.ai/console/go",
+  "用量与地区":"https://opencode.ai/docs/console/go/",
+  "OpenCode 模型":"https://opencode.ai/docs/console/models/",
+  "Command 月费":"https://commandcode.ai/pricing",
+  "Command 额度":"https://commandcode.ai/docs/resources/pricing-limits",
+  "Command Go":"https://commandcode.ai/docs/plans/go",
+  "Command GOAT":"https://commandcode.ai/docs/plans/goat",
+  "Command Pro":"https://commandcode.ai/docs/plans/pro",
+  "Command Max":"https://commandcode.ai/docs/plans/max",
+  "AA v5.1 方法":"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1",
+  "Plus 月费":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus",
+  "Codex 用量":"https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual",
+  "模型与档位":"https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt",
+  "额度规则":"https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business",
+  "Helium 发布":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/",
+  "Gemini 模型":"https://support.google.com/gemini/answer/18648722?hl=en",
+  "Gemini 限额":"https://support.google.com/gemini/answer/16275805?hl=en",
+  "Google 月费":"https://gemini.google/us/subscriptions/?hl=en",
+  "Claude 月费":"https://claude.com/pricing",
+  "Claude Pro 限额":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan",
+  "Claude Code 用量":"https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code",
+  "Fable 规则":"https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan",
+  "Fable 发布":"https://www.anthropic.com/claude/fable",
+  "Opus 发布":"https://www.anthropic.com/claude/opus",
+  "Kimi 套餐":"https://www.kimi.com/resources/coding-plan",
+  "Kimi 模型":"https://www.kimi.com/code/docs/kimi-code/models.html",
+  "Kimi API":"https://platform.moonshot.ai/docs/pricing/chat",
+  "1214 发布":"https://api-docs.deepseek.com/news/news261214/",
+  "DeepSeek 费率":"https://api-docs.deepseek.com/quick_start/pricing/"
+ }
+}

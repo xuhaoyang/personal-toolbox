@@ -1,0 +1,48 @@
+<div id="quota" hidden>
+<h1>一个套餐能用多少 token？</h1>
+<p class="tabNote">总量包括新输入、缓存读取和输出（含推理）。同一段内容读 10 次会重复计数。每行都假设只用这个模型，同套餐各行不能相加。高缓存样本通常会比新对话得到高得多的数字。</p>
+<div class="row shortcuts"><button type="button" id="toPersonal">用我的记录校准 ↓</button><button type="button" id="toEvidence">看 B 站样本 ↓</button></div>
+<section>
+<div class="bar"><h2>按模型和套餐对照</h2><small id="rowCount"></small></div>
+<div class="row filters">
+<select id="qModel" aria-label="额度模型"><option value="">全部模型</option></select>
+<select id="qPlan" aria-label="额度套餐"><option value="">全部套餐</option></select>
+<select id="qUnit" aria-label="Token 显示单位"><option value="auto">万 / 亿 token</option><option value="m">百万 token（M）</option></select>
+<label><input type="checkbox" id="mine">只看已选套餐</label>
+</div>
+<div class="settings" id="scenarios">
+<div class="row filters">
+<label id="mixControl">任务构成<select id="mix"><option value="code">高缓存编程</option><option value="long">读写长文</option><option value="fresh">低缓存问答</option><option value="custom">自定义</option></select></label>
+<label id="peakControl">DeepSeek 时段<select id="peak"><option value="0">全在峰外</option><option value="0.5">峰外和高峰各半</option><option value="1">全在高峰</option></select></label>
+<label id="kimiControl">新版 Kimi 月额<select id="kFactor"><option value="0.5">旧版的 50%</option><option value="0.65">旧版的 65%</option></select></label>
+</div>
+<div class="row" id="customMix" hidden>
+<label>缓存占总量 %<input type="number" id="readShare" min="0" max="100" value="97" step="any"></label>
+<label>输出占总量 %<input type="number" id="outShare" min="0" max="100" value="0.5" step="any"></label>
+</div>
+<p id="mixText"></p>
+</div>
+<div class="sample" id="qSample"></div>
+<p class="known">展开每行查看依据。带「折算」的数字由周量折算 30 天，或由月量折算 7 天，方便安排用量。各窗口独立看，不能把 5 小时的量直接乘成月额。</p>
+<div class="estimateGrid head"><span>套餐与模型</span><span>5 小时</span><span>一周</span><span>一个月</span><span class="kind">估算依据</span></div>
+<div id="estimateRows"></div>
+<p>「无独立限额」表示仍受较长周期限制。「待核实」表示缺少可靠数据。估算不含加购余额、活动赠送、工具附加费或请求频率限制。</p>
+</section>
+<section class="calibrate" id="personal">
+<h2>用自己的记录校准</h2>
+<p>填同一批请求的总 token 和各窗口下降的百分点。例如剩余 80% 变为 72%，填 8。不要跨过重置时间，读不到的窗口留空。</p>
+<div class="row">
+<label>已用 token（万）<input type="number" id="usageTotal" min="0" step="any" placeholder="如 500"></label>
+<label>5 小时下降<input type="number" id="usage5" min="0" max="100" step="any"></label>
+<label>周额下降<input type="number" id="usage7" min="0" max="100" step="any"></label>
+<label>月额下降<input type="number" id="usage30" min="0" max="100" step="any"></label>
+</div>
+<output id="myEstimate" aria-live="polite"></output>
+<p>各窗口总量 ≈ 实际 token ÷ 用量降幅。只在明确没有月限时，才可用周额 × 30 ÷ 7 估计月量。读数取整会放大小样本误差。</p>
+</section>
+<section id="moreEvidence">
+<h2>更多实测与限制</h2>
+<p>以下是 B 站视频简介里披露的条件和数据。没有同时提供 token 和额度变化的案例只供参考。</p>
+<div id="videoNotes"></div>
+</section>
+</div>

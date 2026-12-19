@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型选择指南</title>
+<style>
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 50px;max-width:1240px;background:#f6f7f2;color:#183833;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.row,.bar,.tools,article{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar,article{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #d8dfd9}
+header b{letter-spacing:2px;margin-right:auto}
+header b:before{content:'✳';color:#00856a;font-size:23px;vertical-align:middle;margin-right:10px}
+h1{font-size:clamp(28px,3.3vw,40px);margin:24px 0 12px;letter-spacing:-1px}
+h2{font-size:21px;margin:0}
+h3{font-size:15px;margin:12px 0 4px}
+p,label,small,footer{color:#516963;font-size:14px}
+p{margin:6px 0 12px}
+a{color:#087460;text-underline-offset:4px}
+button,select,input[type=number]{font:inherit;border:1px solid #d4dfd8;border-radius:10px;color:inherit;background:#fff;padding:7px 13px;max-width:100%}
+button,select,summary,label:has(input[type=checkbox]){cursor:pointer}
+button:hover,select:hover{border-color:#00856a}
+button[aria-pressed=true]{background:#164b43;color:white}
+input[type=checkbox]{accent-color:#087460;vertical-align:middle;margin:0 4px 2px 0}
+#plans{gap:6px 16px;margin-top:17px}
+#plans label{color:#284b41;font-size:13px;font-weight:550}
+article,section{background:white;border-radius:19px;padding:23px 26px;border:1px solid #dfe6de;margin:16px 0}
+article{background:radial-gradient(circle at 95% 0,#27786b,transparent 52%),#103e38;color:white;padding:25px 29px;gap:20px}
+article div{flex:1 1 380px}
+article b{color:#b9f7bb;font-size:13px;letter-spacing:1px}
+article h2{font-size:clamp(23px,3vw,32px);margin:4px 0}
+article p{color:#e0eee7;margin:4px 0}
+article a{color:#bef1ce;font-size:14px}
+aside{padding:6px 20px;border-left:1px solid #ffffff42}
+aside strong{font-size:32px;display:block}
+.tools{font-size:14px}
+.grid{display:grid;grid-template-columns: 29% 12% 15% 1fr 22px;align-items:center;gap:0}
+.head{background:#f2f6f2;font-size:13px;color:#557069;border-radius:8px;padding:8px 12px}
+details{border-bottom:1px solid #e3ebe5;scroll-margin-top:10px}
+summary{list-style:none;padding:14px 12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#18745d;font-size:20px;float:right;text-align:center}
+details[open]>summary:after{content:'−'}
+summary:hover,details[open]>summary{background:#f4f9f5}
+.pick>summary{background:#e1f4e9}
+summary small{display:block;font-size:13px;font-weight:400}
+summary .cost{font-weight:500;font-size:14px}
+.score{color:#08745c;font-size:19px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:4px 14px 16px}
+.info div{min-width:0}
+.info a,footer a{display:inline-block;font-size:13px;margin-right:13px}
+.note{padding:8px 12px;background:#f7f7f2;border-left:3px solid #cbd9b7;margin:8px 0}
+.note p{margin:3px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:5px 0 10px}
+th,td{padding:6px 8px;border-bottom:1px solid #e5ece6}
+th{color:#517168;font-size:13px}
+tr.focus{background:#e9f6f0}
+.row{gap:14px}
+.row label{font-size:13px}
+input[type=number]{width:112px;display:block;margin:4px 0}
+output{font-size:20px;font-weight:650;color:#087460}
+#estimate{background:#eef6ed;border:1px solid #dbe7da}
+#estimate p:last-child,section>p:last-child{margin-bottom:0}
+#extra summary{padding:12px 0;font-size:17px}
+#extra details:last-child{border:0}
+#extra{padding-block:9px}
+.scroll{overflow:auto}
+.scroll table{white-space:nowrap}
+footer{padding-top:6px}
+@media(max-width:800px){
+ body{padding:0 12px 30px}header{padding:12px 0;gap:4px}header small{font-size:12px}
+ nav{gap:6px}button,select{font-size:14px;padding:6px 9px}
+ section,article{padding:16px;margin:12px 0}aside{padding:0;border:none;font-size:14px}aside strong{display:inline;font-size:19px;margin-right:12px}
+ article{gap:6px}article div{flex-basis:100%}
+ .info{grid-template-columns:1fr;gap:0;padding:0 5px 12px}
+ .grid{grid-template-columns:1fr auto 20px;column-gap:5px;padding:12px 6px}
+ .head{display:none}.grid .cost{grid-area:3/1/4/4;margin-top:6px;font-size:13px}
+ .grid>span:first-child{grid-row:1/3}.grid .score{grid-column:2;text-align:right;font-size:16px}
+ .score:after{content:' 分'}.grid .time{grid-area:2/2;text-align:right;font-size:12px}
+ .duration:after{content:' 分钟'}.grid:after{grid-area:1/3/3/4}
+ .row{gap:9px}input[type=number]{padding:7px;width:84px}
+ #plans{gap:6px 12px}.tools{gap:8px}
+}
+</style>
+<header><!--HOME--><b>模型选择指南</b><small id="stamp"></small></header>
+<main>
+<h1>今天要做什么？</h1>
+<nav aria-label="任务"></nav>
+<div class="row" id="plans"></div>
+<article aria-live="polite"></article>
+<section>
+<div class="bar"><h2>模型与订阅消耗</h2>
+<div class="tools"><label><input type="checkbox" id="only">只看已选套餐</label><select id="view" aria-label="评分档位"><option value="start">建议起步档</option><option value="top">最高已测分</option></select><select id="filter" aria-label="筛选模型"></select></div></div>
+<p>展开看各档评分、扣量规则和用户原帖。美元为美国月费，人民币为中国大陆连续包月价。Codex 条数为本地消息估计，另有周限。勾选保存在本机浏览器。</p>
+<div class="grid head"><span>模型与适用场景</span><span>AA 指数</span><span>分钟 / 题</span><span>订阅或调用成本</span></div>
+<div id="models"></div>
+<p id="method"></p>
+</section>
+<section id="estimate">
+<h2>剩余额度还能做几次？</h2>
+<p>在用量页读同一个窗口的剩余百分比。保持模型、档位和任务规模相近，连续做几次，期间不要跨过重置时间或并行跑其他任务。</p>
+<div class="row">
+<label>开始前剩余 %<input type="number" id="before" min="0" max="100" step="any" placeholder="如 80"></label>
+<label>完成后剩余 %<input type="number" id="after" min="0" max="100" step="any" placeholder="如 68"></label>
+<label>完成次数<input type="number" id="runs" min="1" placeholder="如 3"></label>
+<output id="left" aria-live="polite"></output></div>
+<p>分别测 5 小时和周 / 月窗口，取较小值。显示百分比可能取整，估算只适用于相似任务。</p>
+</section>
+<section id="extra">
+<details><summary>API 费用对比</summary>
+<p>按美元列出每百万文本 token 的输入和输出价，示例为 1 万未缓存输入加 1 千输出。采用 AA 模型页的参考价，DeepSeek 采用官方分时价。未计工具、缓存写入、长上下文加价或额外推理。与订阅分开结算。</p>
+<div class="scroll"><table><thead><tr><th>模型与来源 ↗</th><th>输入</th><th>输出</th><th>示例费用</th></tr></thead><tbody id="api"></tbody></table></div>
+</details>
+<details><summary>Codex 加购 credits 换算</summary>
+<p>个人套餐 Fast 通常按 2 倍 credits 收费。这里只模拟 Standard 速度下的文本 credits 预算，输出含推理。不能按这个结果推算 Plus 月额度或 API 费用。</p>
+<div class="row"><select aria-label="换算模型" id="model"></select><label>假设 credits<input id="budget" type="number" min="0" value="100"></label><label>输入缓存 %<input id="cache" type="number" min="0" max="100" value="50"></label><label>输出占总量 %<input id="share" type="number" min="0" max="100" value="10"></label><output id="tokens"></output></div>
+<p id="detail"></p><p>每百万综合费率 = 输入占比 ×（未命中率 × 输入价 + 命中率 × 缓存价）+ 输出占比 × 输出价。预算除以综合费率即百万 token 数。</p>
+</details>
+</section>
+</main>
+<footer>选型顺序综合任务匹配度、额度和等待时间。用户反馈仅代表个案，实际可用档位和用量请查看账户页面。</footer>
+<script>
+const d=/*DATA*/, defaults=/*DEFAULT*/
+const $=q=>document.querySelector(q), keys=Object.keys(d.groups)
+const link=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
+const source=name=>link(name,d.links[name])
+const aa=(label,slug)=>link(label,'https://artificialanalysis.ai/models/'+slug)
+const price=n=>n==null?'待核实':'$'+Number(n.toFixed(6))
+const time=n=>n==null?'—':n.toFixed(1)
+const read=id=>$('#'+id).valueAsNumber
+$('#stamp').textContent='AA v'+d.index+' · '+d.checked
+$('#method').innerHTML=source('AA v5.1 方法')+'　分数越高越好。耗时是评测每题均值，不能直接当成对话延迟。可切换到各模型最高已测分，缺失值用 — 标出。AA 档位和应用可选档位可能不同，Claude 数据采用 Default Fallback。'
+let current=0
+for(const [id,name] of Object.entries(d.plans)){
+ const label=document.createElement('label')
+ label.innerHTML='<input type="checkbox" id="'+id+'">'+name
+ $('#plans').append(label)
+ const box=$('#'+id),key='guide.v1.'+id
+ box.checked=defaults.includes(id)
+ try{box.checked=JSON.parse(localStorage.getItem(key))??box.checked}catch{}
+ box.onchange=()=>{
+  try{localStorage.setItem(key,JSON.stringify(box.checked))}catch{}
+  refresh()
+ }
+}
+const enabled=k=>d.profiles[k].access.some(id=>$('#'+id).checked)
+function levelFor(k){
+ if(k==='Sol'&&[1,2].includes(current))return 'High'
+ if(k==='Helium'&&current===4)return 'Low'
+ if(k==='K28'&&[1,2,3].includes(current))return 'High'
+ return d.profiles[k].level
+}
+function modelRow(k,pick,open){
+ const [name,slug,credits,levels]=d.groups[k],p=d.profiles[k],level=levelFor(k)
+ const best=Object.keys(levels).filter(l=>levels[l][0]!=null).sort((a,b)=>levels[b][0]-levels[a][0])[0]
+ const shownLevel=$('#view').value==='top'?(best||'待核实'):level
+ const [score,t]=levels[shownLevel]||[null,null]
+ const rows=Object.entries(levels).map(([l,[v,m]])=>
+  '<tr class="'+(l===shownLevel?'focus':'')+'"><td>'+l+'</td><td>'+(v??'—')+'</td><td>'+time(m)+'</td></tr>').join('')
+ const notes=p.reports.map(id=>{
+  const [label,body,url]=d.reports[id]
+  return '<div class="note">'+link(label,url)+'<p>'+body+'</p></div>'
+ }).join('')
+ return '<details id="row-'+k+'" class="'+(pick?'pick':'')+'" '+(open?'open':'')+'>'+
+  '<summary class="grid"><span>'+name+'<small>'+p.use+'</small></span><span class="score">'+(score??'—')+'</span>'+
+  '<span class="time"><span class="duration">'+time(t)+'</span><small>'+shownLevel+'</small></span><span class="cost">'+p.cost+'</span></summary>'+
+  '<div class="info"><div><h3>怎么选</h3><p>'+p.advice+'</p>'+
+  (slug?'<table><thead><tr><th>评测档位</th><th>指数</th><th>分钟 / 题</th></tr></thead><tbody>'+rows+'</tbody></table>'+aa('AA 原表',slug):'')+
+  p.sources.map(source).join('')+'</div><div><h3>套餐与计费</h3><p>'+p.quota+'</p>'+
+  (credits?'<p>另购 credits 示例（1 万未缓存输入 + 1 千输出）约 '+Number((credits[0]/100+credits[2]/1000).toFixed(6))+' credits。</p>':'')+
+  (notes?'<h3>用户反馈与实测 · 个案</h3>'+notes:'')+'</div></div></details>'
+}
+function refresh(){
+ const [task,tip,order]=d.tasks[current],pick=order.find(enabled)
+ const shown=keys.filter(k=>!$('#only').checked||enabled(k))
+ const select=$('#filter'),previous=select.value
+ select.length=0
+ select.add(new Option('全部模型',''))
+ for(const k of shown)select.add(new Option(d.groups[k][0],k))
+ if(shown.includes(previous))select.value=previous
+ const expanded=Array.from(document.querySelectorAll('#models details[open]'),el=>el.id)
+ const list=select.value?[select.value]:shown
+ if(list.includes(pick))list.unshift(...list.splice(list.indexOf(pick),1))
+ $('#models').innerHTML=list.map(k=>modelRow(k,k===pick,!!select.value||expanded.includes('row-'+k))).join('')||'<p>请先勾选套餐，或关闭「只看已选套餐」。</p>'
+ const key=pick||order[0],p=d.profiles[key],level=levelFor(key)
+ const [name,,,levels]=d.groups[key],[score,t]=levels[level]
+ const title=level==='未标档'?name:name+' · '+level
+ const action=pick?'已选套餐首选':'选型参考 · 勾选上方套餐可定制'
+ $('article').innerHTML='<div><b>'+task+'　/　'+action+'</b><h2>'+title+'</h2><p>'+tip+'</p><a id="jump" href="#row-'+key+'">'+p.cost+'　<span style="white-space:nowrap">查看依据 ↓</span></a></div>'+
+  (score==null?'<aside>AA 评分待核实</aside>':'<aside><strong>'+score+' 分</strong>'+(t==null?'耗时待补':time(t)+' 分钟 / 题')+'</aside>')
+ $('#jump').onclick=e=>{
+  e.preventDefault()
+  if(!pick)$('#only').checked=false
+  select.value=''
+  refresh()
+  const item=$('#row-'+key)
+  item.open=true
+  item.scrollIntoView()
+  item.querySelector('summary').focus({preventScroll:true})
+ }
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+}
+d.tasks.forEach(([task],i)=>{
+ const b=document.createElement('button')
+ b.textContent=task
+ b.onclick=()=>{current=i;$('#filter').value='';refresh()}
+ $('nav').append(b)
+})
+$('#view').onchange=refresh
+$('#filter').onchange=refresh
+$('#only').onchange=()=>{$('#filter').value='';refresh()}
+for(const k of keys){
+ const [name,slug,r]=d.groups[k],{api,offPeak}=d.profiles[k]
+ if(r)$('#model').add(new Option(name,k))
+ const label=offPeak?link(name,d.links['DeepSeek 费率']):slug?aa(name,slug):link(name,d.links['Kimi API'])
+ for(const rates of offPeak?[api,offPeak]:[api]){
+  const [a,b]=rates||[]
+  $('#api').innerHTML+='<tr><td>'+label+(offPeak?(rates===api?' 高峰':' 峰外'):'')+'</td><td>'+price(a)+'</td><td>'+price(b)+'</td><td>'+price(rates?a/100+b/1000:null)+'</td></tr>'
+ }
+}
+function estimate(){
+ const a=read('before'),b=read('after'),n=read('runs')
+ let value=''
+ if([a,b,n].every(Number.isFinite)){
+  if(a<0||a>100||b<0||b>a||!Number.isSafeInteger(n)||n<=0)value='请检查余量和次数'
+  else if(a===b)value='未测出变化，请增加样本'
+  else{
+   const used=(a-b)/n
+   value='每次约 '+Number(used.toPrecision(3))+' 个百分点 · 还能做约 '+Math.floor(b/used+1e-9)+' 次'
+  }
+ }
+ $('#left').textContent=value
+}
+function calc(){
+ const [a,b,c]=d.groups[$('#model').value][2],budget=read('budget'),cache=read('cache'),out=read('share')
+ const rate=(1-out/100)*(a+(b-a)*cache/100)+out/100*c
+ $('#detail').innerHTML='每百万 token 费率　输入 '+a+'　缓存 '+b+'　输出 '+c+' credits　'+source('额度规则')
+ $('#tokens').textContent=budget>=0&&cache>=0&&cache<=100&&out>=0&&out<=100?'≈ '+(budget*100/rate).toLocaleString('zh-CN',{maximumFractionDigits:2})+' 万 token':'请检查预算与百分比'
+}
+$('#estimate').oninput=estimate
+$('#extra').oninput=calc
+refresh()
+calc()
+</script>
+</html>
