@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型选择指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 60px;max-width:1180px;background:#f6f7f2;color:#183833;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}header,.flex,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d8dfd9}header b{letter-spacing:2px}header b:before{content:'✳';font-size:23px;color:#00856a;vertical-align:middle;margin-right:10px}small,p,label,footer{color:#566c66;font-size:14px}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1px;margin:28px 0 16px}h2{font-size:22px;margin:0}nav{justify-content:flex-start;gap:8px}button,select,input{font:inherit;border:1px solid #d5dfda;background:white;color:inherit;padding:8px 15px;border-radius:10px}button,select{cursor:pointer}button:hover{border-color:#11826a}button.active{background:#164b43;color:white}article,section{border-radius:20px;padding:26px;background:white;margin:18px 0;border:1px solid #e1e6e0}article{background:radial-gradient(circle at 95% 0,#27786b,transparent 52%),#103e38;color:white;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:30px}article b{color:#b9f7bb;font-size:13px;letter-spacing:1px}article h2{font-size:clamp(23px,3vw,32px);margin:8px 0}article p{color:#d2e8df;max-width:580px;margin:0}aside{border-left:1px solid #ffffff38;padding:10px 25px;font-size:16px}aside strong{display:block;font-size:38px;line-height:1.3}a{color:#087460;text-underline-offset:4px}table{width:100%;border-collapse:collapse;margin-top:16px;text-align:left;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #eaf0eb}th{font-size:13px;color:#59716a;background:#f6f8f5}td:first-child{font-weight:600}td a{text-decoration:none}td a:hover{text-decoration:underline}tr.pick{background:#e4f6ec}i{display:inline-block;width:85px;margin-left:10px;height:7px;border-radius:9px;background:linear-gradient(to right,#209679 var(--s),#dde8e2 var(--s))}input{width:110px;display:block}output{font-size:22px;font-weight:650;color:#087460}.row{justify-content:flex-start;gap:20px}footer a{display:inline-block;margin:5px 18px 4px 0}section p:last-child{margin-bottom:0}
+@media(max-width:720px){body{padding:0 12px 40px}article,section{padding:17px}article{grid-template-columns:1fr}aside{border:0;padding:0}aside strong{display:inline;font-size:21px;margin-right:8px}button{font-size:14px;padding:7px 9px}i{display:none}td,th{padding:9px 5px;font-size:13px}.row{gap:10px}header{gap:2px}input{width:90px}}
+#plans{margin-bottom:16px}#plans input{display:inline;width:auto;accent-color:#087460}#plans label{font-weight:bold;cursor:pointer}nav{margin-top:12px}
+</style>
+<header><a href="../">← 个人工具箱</a><b>模型选择指南</b><small id="stamp"></small></header>
+<h1>今天要做什么？</h1><div class="row" id="plans"><label><input type="checkbox" id="plus"> ChatGPT Plus</label><label><input type="checkbox" id="kimi"> Kimi</label><small>勾选可用套餐，选择仅保存在此浏览器。</small></div><nav></nav><article></article>
+<section><div class="flex"><h2>可用模型对比</h2><select aria-label="筛选模型" id="filter"></select></div>
+<div style="overflow:auto"><table><thead><tr><th>模型 ↗</th><th>推理档位</th><th>智能指数</th><th>分钟 / 题</th><th>额度来源</th><th>示例消耗</th></tr></thead><tbody></tbody></table></div>
+<p>点击模型看 AA 原表。耗时为评测每题推理时间，实际对话速度会变。示例按 Codex 标准速度、1 万未缓存输入和 1 千输出计算，单位为 credits。Kimi 独立扣量。档位以账户界面为准。</p></section>
+<section><h2>假设一个月能用多少 token？</h2><p>Plus 可用额度和重置时间看账户用量页。以下仅模拟 Codex Standard 的 credits 预算，不能推算固定月配额。API 另行按美元计费。</p>
+<div class="row"><select aria-label="换算模型" id="model"></select><label>假设 credits<input id="budget" type="number" min="0" value="100"></label><label>输入缓存 %<input id="cache" type="number" min="0" max="100" value="50"></label><label>输出占总量 %<input id="share" type="number" min="0" max="100" value="10"></label><output></output></div><p id="detail"></p>
+<details><summary>查看换算公式</summary><p>每百万综合费率 = 输入占比 ×（未命中率 × 输入价 + 命中率 × 缓存价）+ 输出占比 × 输出价。预算除以综合费率即百万 token 数。仅计文本，输出含推理。</p></details></section>
+<section><h2>新模型观察 · 暂不推荐</h2><div id="watch"></div></section>
+<footer>数据来源与计费说明<br></footer>
+<script>
+const d={"checked":"2026-12-19 23:01 SGT","index":"5.1","groups":{"Kimi":["Kimi K3.1 Pro","kimi-k3-1-pro",null,{"Max":[43,38.2]}],"Sol":["GPT-6.2 Sol","gpt-6-2-sol",[50,2.5,250],{"Medium":[48,4.5],"High":[51,6.3],"XHigh":[52,7.4]}],"Astra":["GPT-6.3 Astra","gpt-6-3-astra",[200,10,1000],{"Low":[39,1.3],"Medium":[54,3]}],"Luna":["GPT-6 Luna","gpt-6-luna",[2.5,0.25,12.5],{"Low":[9,0.5],"Medium":[16,3.4],"High":[19,5.4],"XHigh":[21,7.1],"Max":[24,10.6]}]},"tasks":[["日常与长文","Kimi","Max","长文整理，先用 Kimi","适合阅读长文、归纳材料与起草文稿。"],["复杂编程","Sol","High","跨文件修改，选 Sol High","先梳理调用链，再改代码、跑测试。需要更深入排查时可试 XHigh。"],["疑难攻坚","Astra","Medium","卡在根因时，升级到 Astra","带上最小复现、失败日志和已排除的假设。定位后切回 Sol 实现，控制额度。"],["批量处理","Luna","Low","重复的小任务，交给 Luna","适合分类、字段提取与格式转换。先抽样验收，规则较多就升到 Medium。"]],"watch":[["DeepSeek V4.1 Flash 1214","deepseek-v4-1-flash","High 36 分 · 耗时待补 ｜ Max 38 分 · 16.8 分钟","官方发布的是 1214，1204 未核实。","https://api-docs.deepseek.com/news/news261214/"]],"links":{"AA v5.1 方法":"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1","Sol 发布说明":"https://openai.com/index/introducing-gpt-6-2-astra-sol/","Plus 模型选择":"https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt","Codex 费率":"https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business","API 独立定价":"https://openai.com/api/pricing/","Kimi 发布说明":"https://www.kimi.com/en/blog/kimi-k3-1-pro"}}, $=q=>document.querySelector(q), groups=Object.entries(d.groups)
+const link=(name,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+' ↗</a>',aa=(n,s)=>link(n,'https://artificialanalysis.ai/models/'+s)
+$('#stamp').textContent='AA v'+d.index+'  ·  核对于 '+d.checked
+$('#filter').add(new Option('全部模型',''))
+for(const [key,[name,,rate]] of groups){
+
+ if(rate)$('#model').add(new Option(name,key))
+}
+let current=0
+const plans=[$('#plus'),$('#kimi')]
+const enabled=k=>plans[Number(k==='Kimi')].checked
+function refresh(){
+ $('#filter').length=1
+ for(const [key,[name]] of groups)if(enabled(key))$('#filter').add(new Option(name,key))
+ $('#watch').innerHTML=groups.filter(([key])=>!enabled(key)).map(([key,[name,slug,,levels]])=>'<p>'+aa(name,slug)+'　'+Object.entries(levels).map(([l,[v,t]])=>l+' '+v+' 分 / '+t+' 分钟').join(' · ')+'</p>').join('')+watch
+ render()
+}
+
+function render(){
+ let [task,k,l,h,p]=d.tasks[current]
+ if(!enabled(k)){
+ if(enabled('Kimi')){k='Kimi';l='Max';h='用 Kimi 处理'+task;p='先用小样本确认结果，再继续执行。重要结论请独立复核。'}
+ else if(enabled('Sol')){k='Sol';l='Medium';h='日常工作，选 Sol Medium';p='适合整理材料、比较方案和多步骤问答。'}
+ else k=null
+ }
+ if(!k){$('article').innerHTML='<div><h2>先选择可用套餐</h2><p>选好套餐后，这里会显示任务首选。所有未选模型都可在下方观察区查看。</p></div>'}
+ else{
+ const [name,,,levels]=d.groups[k], [score,time]=levels[l]
+ if(d.groups[k][2])$('#model').value=k
+ calc()
+ $('article').innerHTML='<div><b>首选　/　'+name+' · '+l+'</b><h2>'+h+'</h2><p>'+p+'</p></div><aside><strong>'+score+' 分</strong>'+time.toFixed(1)+' 分钟 / 题</aside>'
+ }
+ document.querySelectorAll('button').forEach((b,i)=>{b.className=i===current?'active':'';b.setAttribute('aria-pressed',i===current)})
+ const rows=[]
+ for(const [key,[n,s,r,ls]] of groups){
+ if(!enabled(key))continue
+ if($('#filter').value&&$('#filter').value!==key)continue
+ for(const [level,[v,t]] of Object.entries(ls)){
+ const pick=k===key&&level===l
+ rows[pick?'unshift':'push']('<tr class="'+(pick?'pick':'')+'"><td>'+aa(n,s)+'</td><td>'+level+'</td><td><b>'+v+'</b><i style="--s:'+v+'%"></i></td><td>'+t.toFixed(1)+'</td><td>'+(r?'ChatGPT Plus':'Kimi')+'</td><td>'+(r?Number((r[0]/100+r[2]/1000).toFixed(5)):'不占 Plus')+'</td></tr>')
+ }}
+ $('tbody').innerHTML=rows.join('')||'<tr><td colspan=6>尚未选择套餐</td></tr>'
+}
+function calc(){
+ const [a,b,c]=d.groups[$('#model').value][2], [budget,cache,out]=Array.from(document.querySelectorAll('input[type=number]'),i=>i.valueAsNumber)
+ const rate=(1-out/100)*(a+(b-a)*cache/100)+out/100*c
+ $('#detail').textContent='每百万 token 费率　输入 '+a+'　缓存 '+b+'　输出 '+c+' credits'
+ $('output').textContent=budget>=0&&cache>=0&&cache<=100&&out>=0&&out<=100?'≈ '+(budget*100/rate).toLocaleString('zh-CN',{maximumFractionDigits:2})+' 万 token':'请检查预算与百分比'
+}
+d.tasks.forEach(([task,key],i)=>{const b=document.createElement('button');b.textContent=task;b.onclick=()=>{current=i;$('#filter').value='';if(d.groups[key][2])$('#model').value=key;render();calc()};$('nav').append(b)})
+$('#filter').onchange=render
+document.oninput=calc
+const watch=d.watch.map(([n,s,m,p,u])=>'<p>'+aa(n,s)+'　'+m+'<br>'+p+' '+link('官方说明',u)+'</p>').join('')
+for(const [n,u] of Object.entries(d.links))$('footer').innerHTML+=link(n,u)
+plans.forEach((el,i)=>{
+ el.checked=false
+ try{el.checked=JSON.parse(localStorage.getItem('guide.v1.'+el.id))??el.checked}catch{}
+ el.onchange=()=>{try{localStorage.setItem('guide.v1.'+el.id,JSON.stringify(el.checked))}catch{}refresh()}
+})
+refresh();calc()
+</script></html>
