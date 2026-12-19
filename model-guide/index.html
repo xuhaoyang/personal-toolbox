@@ -1,78 +1,245 @@
-<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>模型选择指南</title>
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型选择指南</title>
 <style>
-*{box-sizing:border-box}body{margin:0 auto;padding:0 5% 60px;max-width:1180px;background:#f6f7f2;color:#183833;font:15px/1.6 system-ui;font-variant-numeric:tabular-nums}header,.flex,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{padding:22px 0;border-bottom:1px solid #d8dfd9}header b{letter-spacing:2px}header b:before{content:'✳';font-size:23px;color:#00856a;vertical-align:middle;margin-right:10px}small,p,label,footer{color:#566c66;font-size:14px}h1{font-size:clamp(29px,4vw,43px);letter-spacing:-1px;margin:28px 0 16px}h2{font-size:22px;margin:0}nav{justify-content:flex-start;gap:8px}button,select,input{font:inherit;border:1px solid #d5dfda;background:white;color:inherit;padding:8px 15px;border-radius:10px}button,select{cursor:pointer}button:hover{border-color:#11826a}button.active{background:#164b43;color:white}article,section{border-radius:20px;padding:26px;background:white;margin:18px 0;border:1px solid #e1e6e0}article{background:radial-gradient(circle at 95% 0,#27786b,transparent 52%),#103e38;color:white;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center;padding:30px}article b{color:#b9f7bb;font-size:13px;letter-spacing:1px}article h2{font-size:clamp(23px,3vw,32px);margin:8px 0}article p{color:#d2e8df;max-width:580px;margin:0}aside{border-left:1px solid #ffffff38;padding:10px 25px;font-size:16px}aside strong{display:block;font-size:38px;line-height:1.3}a{color:#087460;text-underline-offset:4px}table{width:100%;border-collapse:collapse;margin-top:16px;text-align:left;white-space:nowrap}td,th{padding:11px;border-bottom:1px solid #eaf0eb}th{font-size:13px;color:#59716a;background:#f6f8f5}td:first-child{font-weight:600}td a{text-decoration:none}td a:hover{text-decoration:underline}tr.pick{background:#e4f6ec}i{display:inline-block;width:85px;margin-left:10px;height:7px;border-radius:9px;background:linear-gradient(to right,#209679 var(--s),#dde8e2 var(--s))}input{width:110px;display:block}output{font-size:22px;font-weight:650;color:#087460}.row{justify-content:flex-start;gap:20px}footer a{display:inline-block;margin:5px 18px 4px 0}section p:last-child{margin-bottom:0}
-@media(max-width:720px){body{padding:0 12px 40px}article,section{padding:17px}article{grid-template-columns:1fr}aside{border:0;padding:0}aside strong{display:inline;font-size:21px;margin-right:8px}button{font-size:14px;padding:7px 9px}i{display:none}td,th{padding:9px 5px;font-size:13px}.row{gap:10px}header{gap:2px}input{width:90px}}
-#plans{margin-bottom:16px}#plans input{display:inline;width:auto;accent-color:#087460}#plans label{font-weight:bold;cursor:pointer}nav{margin-top:12px}
+*{box-sizing:border-box}
+body{margin:auto;padding:0 5% 50px;max-width:1240px;background:#f6f7f2;color:#183833;font:15px/1.65 system-ui;font-variant-numeric:tabular-nums}
+header,nav,.row,.bar,.tools,article{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+header,.bar,article{justify-content:space-between}
+header{padding:18px 0;border-bottom:1px solid #d8dfd9}
+header b{letter-spacing:2px;margin-right:auto}
+header b:before{content:'✳';color:#00856a;font-size:23px;vertical-align:middle;margin-right:10px}
+h1{font-size:clamp(28px,3.3vw,40px);margin:24px 0 12px;letter-spacing:-1px}
+h2{font-size:21px;margin:0}
+h3{font-size:15px;margin:12px 0 4px}
+p,label,small,footer{color:#516963;font-size:14px}
+p{margin:6px 0 12px}
+a{color:#087460;text-underline-offset:4px}
+button,select,input[type=number]{font:inherit;border:1px solid #d4dfd8;border-radius:10px;color:inherit;background:#fff;padding:7px 13px;max-width:100%}
+button,select,summary,label:has(input[type=checkbox]){cursor:pointer}
+button:hover,select:hover{border-color:#00856a}
+button[aria-pressed=true]{background:#164b43;color:white}
+input[type=checkbox]{accent-color:#087460;vertical-align:middle;margin:0 4px 2px 0}
+#plans{gap:6px 16px;margin-top:17px}
+#plans label{color:#284b41;font-size:13px;font-weight:550}
+article,section{background:white;border-radius:19px;padding:23px 26px;border:1px solid #dfe6de;margin:16px 0}
+article{background:radial-gradient(circle at 95% 0,#27786b,transparent 52%),#103e38;color:white;padding:25px 29px;gap:20px}
+article div{flex:1 1 380px}
+article b{color:#b9f7bb;font-size:13px;letter-spacing:1px}
+article h2{font-size:clamp(23px,3vw,32px);margin:4px 0}
+article p{color:#e0eee7;margin:4px 0}
+article a{color:#bef1ce;font-size:14px}
+aside{padding:6px 20px;border-left:1px solid #ffffff42}
+aside strong{font-size:32px;display:block}
+.tools{font-size:14px}
+.grid{display:grid;grid-template-columns: 29% 12% 15% 1fr 22px;align-items:center;gap:0}
+.head{background:#f2f6f2;font-size:13px;color:#557069;border-radius:8px;padding:8px 12px}
+details{border-bottom:1px solid #e3ebe5;scroll-margin-top:10px}
+summary{list-style:none;padding:14px 12px;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:#18745d;font-size:20px;float:right;text-align:center}
+details[open]>summary:after{content:'−'}
+summary:hover,details[open]>summary{background:#f4f9f5}
+.pick>summary{background:#e1f4e9}
+summary small{display:block;font-size:13px;font-weight:400}
+summary .cost{font-weight:500;font-size:14px}
+.score{color:#08745c;font-size:19px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:4px 14px 16px}
+.info div{min-width:0}
+.info a,footer a{display:inline-block;font-size:13px;margin-right:13px}
+.note{padding:8px 12px;background:#f7f7f2;border-left:3px solid #cbd9b7;margin:8px 0}
+.note p{margin:3px 0}
+table{width:100%;border-collapse:collapse;text-align:left;font-size:14px;margin:5px 0 10px}
+th,td{padding:6px 8px;border-bottom:1px solid #e5ece6}
+th{color:#517168;font-size:13px}
+tr.focus{background:#e9f6f0}
+.row{gap:14px}
+.row label{font-size:13px}
+input[type=number]{width:112px;display:block;margin:4px 0}
+output{font-size:20px;font-weight:650;color:#087460}
+#estimate{background:#eef6ed;border:1px solid #dbe7da}
+#estimate p:last-child,section>p:last-child{margin-bottom:0}
+#extra summary{padding:12px 0;font-size:17px}
+#extra details:last-child{border:0}
+#extra{padding-block:9px}
+.scroll{overflow:auto}
+.scroll table{white-space:nowrap}
+footer{padding-top:6px}
+@media(max-width:800px){
+ body{padding:0 12px 30px}header{padding:12px 0;gap:4px}header small{font-size:12px}
+ nav{gap:6px}button,select{font-size:14px;padding:6px 9px}
+ section,article{padding:16px;margin:12px 0}aside{padding:0;border:none;font-size:14px}aside strong{display:inline;font-size:19px;margin-right:12px}
+ article{gap:6px}article div{flex-basis:100%}
+ .info{grid-template-columns:1fr;gap:0;padding:0 5px 12px}
+ .grid{grid-template-columns:1fr auto 20px;column-gap:5px;padding:12px 6px}
+ .head{display:none}.grid .cost{grid-area:3/1/4/4;margin-top:6px;font-size:13px}
+ .grid>span:first-child{grid-row:1/3}.grid .score{grid-column:2;text-align:right;font-size:16px}
+ .score:after{content:' 分'}.grid .time{grid-area:2/2;text-align:right;font-size:12px}
+ .duration:after{content:' 分钟'}.grid:after{grid-area:1/3/3/4}
+ .row{gap:9px}input[type=number]{padding:7px;width:84px}
+ #plans{gap:6px 12px}.tools{gap:8px}
+}
 </style>
 <header><a href="../">← 个人工具箱</a><b>模型选择指南</b><small id="stamp"></small></header>
-<h1>今天要做什么？</h1><div class="row" id="plans"><label><input type="checkbox" id="plus"> ChatGPT Plus</label><label><input type="checkbox" id="kimi"> Kimi</label><small>勾选可用套餐，选择仅保存在此浏览器。</small></div><nav></nav><article></article>
-<section><div class="flex"><h2>可用模型对比</h2><select aria-label="筛选模型" id="filter"></select></div>
-<div style="overflow:auto"><table><thead><tr><th>模型 ↗</th><th>推理档位</th><th>智能指数</th><th>分钟 / 题</th><th>额度来源</th><th>示例消耗</th></tr></thead><tbody></tbody></table></div>
-<p>点击模型看 AA 原表。耗时为评测每题推理时间，实际对话速度会变。示例按 Codex 标准速度、1 万未缓存输入和 1 千输出计算，单位为 credits。Kimi 独立扣量。档位以账户界面为准。</p></section>
-<section><h2>假设一个月能用多少 token？</h2><p>Plus 可用额度和重置时间看账户用量页。以下仅模拟 Codex Standard 的 credits 预算，不能推算固定月配额。API 另行按美元计费。</p>
-<div class="row"><select aria-label="换算模型" id="model"></select><label>假设 credits<input id="budget" type="number" min="0" value="100"></label><label>输入缓存 %<input id="cache" type="number" min="0" max="100" value="50"></label><label>输出占总量 %<input id="share" type="number" min="0" max="100" value="10"></label><output></output></div><p id="detail"></p>
-<details><summary>查看换算公式</summary><p>每百万综合费率 = 输入占比 ×（未命中率 × 输入价 + 命中率 × 缓存价）+ 输出占比 × 输出价。预算除以综合费率即百万 token 数。仅计文本，输出含推理。</p></details></section>
-<section><h2>新模型观察 · 暂不推荐</h2><div id="watch"></div></section>
-<footer>数据来源与计费说明<br></footer>
+<main>
+<h1>今天要做什么？</h1>
+<nav aria-label="任务"></nav>
+<div class="row" id="plans"></div>
+<article aria-live="polite"></article>
+<section>
+<div class="bar"><h2>模型与订阅消耗</h2>
+<div class="tools"><label><input type="checkbox" id="only">只看已选套餐</label><select id="view" aria-label="评分档位"><option value="start">建议起步档</option><option value="top">最高已测分</option></select><select id="filter" aria-label="筛选模型"></select></div></div>
+<p>展开看各档评分、扣量规则和用户原帖。美元为美国月费，人民币为中国大陆连续包月价。Codex 条数为本地消息估计，另有周限。勾选保存在本机浏览器。</p>
+<div class="grid head"><span>模型与适用场景</span><span>AA 指数</span><span>分钟 / 题</span><span>订阅或调用成本</span></div>
+<div id="models"></div>
+<p id="method"></p>
+</section>
+<section id="estimate">
+<h2>剩余额度还能做几次？</h2>
+<p>在用量页读同一个窗口的剩余百分比。保持模型、档位和任务规模相近，连续做几次，期间不要跨过重置时间或并行跑其他任务。</p>
+<div class="row">
+<label>开始前剩余 %<input type="number" id="before" min="0" max="100" step="any" placeholder="如 80"></label>
+<label>完成后剩余 %<input type="number" id="after" min="0" max="100" step="any" placeholder="如 68"></label>
+<label>完成次数<input type="number" id="runs" min="1" placeholder="如 3"></label>
+<output id="left" aria-live="polite"></output></div>
+<p>分别测 5 小时和周 / 月窗口，取较小值。显示百分比可能取整，估算只适用于相似任务。</p>
+</section>
+<section id="extra">
+<details><summary>API 费用对比</summary>
+<p>按美元列出每百万文本 token 的输入和输出价，示例为 1 万未缓存输入加 1 千输出。采用 AA 模型页的参考价，DeepSeek 采用官方分时价。未计工具、缓存写入、长上下文加价或额外推理。与订阅分开结算。</p>
+<div class="scroll"><table><thead><tr><th>模型与来源 ↗</th><th>输入</th><th>输出</th><th>示例费用</th></tr></thead><tbody id="api"></tbody></table></div>
+</details>
+<details><summary>Codex 加购 credits 换算</summary>
+<p>个人套餐 Fast 通常按 2 倍 credits 收费。这里只模拟 Standard 速度下的文本 credits 预算，输出含推理。不能按这个结果推算 Plus 月额度或 API 费用。</p>
+<div class="row"><select aria-label="换算模型" id="model"></select><label>假设 credits<input id="budget" type="number" min="0" value="100"></label><label>输入缓存 %<input id="cache" type="number" min="0" max="100" value="50"></label><label>输出占总量 %<input id="share" type="number" min="0" max="100" value="10"></label><output id="tokens"></output></div>
+<p id="detail"></p><p>每百万综合费率 = 输入占比 ×（未命中率 × 输入价 + 命中率 × 缓存价）+ 输出占比 × 输出价。预算除以综合费率即百万 token 数。</p>
+</details>
+</section>
+</main>
+<footer>选型顺序综合任务匹配度、额度和等待时间。用户反馈仅代表个案，实际可用档位和用量请查看账户页面。</footer>
 <script>
-const d={"checked":"2026-12-19 23:01 SGT","index":"5.1","groups":{"Kimi":["Kimi K3.1 Pro","kimi-k3-1-pro",null,{"Max":[43,38.2]}],"Sol":["GPT-6.2 Sol","gpt-6-2-sol",[50,2.5,250],{"Medium":[48,4.5],"High":[51,6.3],"XHigh":[52,7.4]}],"Astra":["GPT-6.3 Astra","gpt-6-3-astra",[200,10,1000],{"Low":[39,1.3],"Medium":[54,3]}],"Luna":["GPT-6 Luna","gpt-6-luna",[2.5,0.25,12.5],{"Low":[9,0.5],"Medium":[16,3.4],"High":[19,5.4],"XHigh":[21,7.1],"Max":[24,10.6]}]},"tasks":[["日常与长文","Kimi","Max","长文整理，先用 Kimi","适合阅读长文、归纳材料与起草文稿。"],["复杂编程","Sol","High","跨文件修改，选 Sol High","先梳理调用链，再改代码、跑测试。需要更深入排查时可试 XHigh。"],["疑难攻坚","Astra","Medium","卡在根因时，升级到 Astra","带上最小复现、失败日志和已排除的假设。定位后切回 Sol 实现，控制额度。"],["批量处理","Luna","Low","重复的小任务，交给 Luna","适合分类、字段提取与格式转换。先抽样验收，规则较多就升到 Medium。"]],"watch":[["DeepSeek V4.1 Flash 1214","deepseek-v4-1-flash","High 36 分 · 耗时待补 ｜ Max 38 分 · 16.8 分钟","官方发布的是 1214，1204 未核实。","https://api-docs.deepseek.com/news/news261214/"]],"links":{"AA v5.1 方法":"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1","Sol 发布说明":"https://openai.com/index/introducing-gpt-6-2-astra-sol/","Plus 模型选择":"https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt","Codex 费率":"https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business","API 独立定价":"https://openai.com/api/pricing/","Kimi 发布说明":"https://www.kimi.com/en/blog/kimi-k3-1-pro"}}, $=q=>document.querySelector(q), groups=Object.entries(d.groups)
-const link=(name,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+name+' ↗</a>',aa=(n,s)=>link(n,'https://artificialanalysis.ai/models/'+s)
-$('#stamp').textContent='AA v'+d.index+'  ·  核对于 '+d.checked
-$('#filter').add(new Option('全部模型',''))
-for(const [key,[name,,rate]] of groups){
-
- if(rate)$('#model').add(new Option(name,key))
-}
+const d={"checked":"2026-12-20 03:20 SGT","index":"5.1","plans":{"plus":"ChatGPT Plus","kimi":"Kimi Plus 及以上","google":"Google AI Plus","googlepro":"Google AI Pro 及以上","claude":"Claude Pro","max":"Claude Max / Ultra","deep":"DeepSeek API"},"groups":{"Sol":["GPT-6.2 Sol","gpt-6-2-sol",[50,2.5,250],{"Low":[36,2.4],"Medium":[48,4.5],"High":[51,6.3],"XHigh":[52,7.4],"Max":[54,12]}],"Astra":["GPT-6.3 Astra","gpt-6-3-astra",[200,10,1000],{"Low":[39,1.3],"Medium":[54,3],"High":[58,5.1],"XHigh":[59,7.3],"Max":[61,16.3]}],"Helium":["Gemini Helium","gemini-helium",null,{"Minimal":[21,0.8],"Low":[25,1],"Medium":[40,2.9],"High":[50,6.4],"XHigh":[55,10.8]}],"Neon":["Gemini 4 Neon","gemini-4-neon",null,{"Low":[39,3.5],"Medium":[51,7.8],"High":[57,14.1],"XHigh":[59,20.9]}],"Opus":["Claude Opus 5.5","claude-opus-5-5",null,{"Low":[32,3.6],"Medium":[45,8.2],"High":[48,11.3],"XHigh":[54,18.8],"Max":[55,28.8]}],"Fable":["Claude Fable 5.2","claude-fable-5-2",null,{"Low":[51,7],"Medium":[54,8.4],"High":[58,18.6],"XHigh":[59,30.3],"Max":[62,51.2]}],"K28":["Kimi K2.8 Preview",null,null,{"Low":[null,null],"High":[null,null],"Max":[null,null]}],"Kimi":["Kimi K3.1 Pro","kimi-k3-1-pro",null,{"未标档":[43,38.2]}],"Flash":["DeepSeek V4.1 Flash 1214","deepseek-v4-1-flash",null,{"High":[36,null],"Max":[38,16.8]}],"Luna":["GPT-6 Luna","gpt-6-luna",[2.5,0.25,12.5],{"Low":[9,0.5],"Medium":[16,3.4],"High":[19,5.4],"XHigh":[21,7.1],"Max":[24,10.6]}]},"tasks":[["日常与长文","先列出处和要点，再按大纲写。材料互相矛盾时，单独复核有分歧的段落。",["Sol","Helium","K28","Opus","Neon","Kimi","Astra","Flash","Fable","Luna"]],["复杂编程","先圈定涉及的文件和回归测试。按模块改动，避免每轮都重新读取整个仓库。",["Sol","Opus","Kimi","Neon","Astra","Fable","Helium","Flash","K28","Luna"]],["疑难攻坚","附最小复现、失败日志和已排除的原因。找到根因后，另开短会话完成修复。",["Astra","Fable","Neon","Opus","Kimi","Sol","Helium","Flash","K28","Luna"]],["多份资料对照","给材料编号，逐条列出冲突、证据位置和缺失信息。优先复核影响决策的数字。",["Neon","Astra","Kimi","Opus","Sol","K28","Helium","Fable","Flash","Luna"]],["批量处理","先跑 10 条样本，核对格式、漏项和实际扣量。把不确定的记录单独交给强模型。",["Luna","Helium","Flash","K28","Sol","Opus","Kimi","Neon","Astra","Fable"]]],"profiles":{"Sol":{"access":["plus"],"level":"Medium","use":"日常写作、改代码、跑测试","cost":"Plus $20/月 · Codex 约 17–180 条 / 5 小时","advice":"多轮修改先用 Medium，跨文件重构再升 High。High 到 XHigh 只多 1 分，每题多约 1.1 分钟。","quota":"Codex 本地消息的官方估计。还受周额度限制，云端任务可能更费。Plus 正逐步与 ChatGPT 共享用量。","reports":["codex"],"sources":["Plus 月费","Codex 用量","模型与档位","额度规则"],"api":[2,10]},"Astra":{"access":["plus"],"level":"Medium","use":"排查根因、交叉验证报告","cost":"Plus $20/月 · Codex 约 18–150 条 / 5 小时","advice":"先用 Medium 验证棘手假设。同为 54 分，Astra Medium 每题约 3 分钟，Sol Max 约 12 分钟。更高档位看账户权限。","quota":"官方范围只指 Codex 本地消息，另有周限。相同 token 组合下加购 credits 费率是 Sol 的 4 倍，套餐内扣量不能套用这个倍数。","reports":["codex","astra"],"sources":["Plus 月费","Codex 用量","模型与档位","额度规则"],"api":[8,40]},"Helium":{"access":["google","googlepro"],"level":"Medium","use":"会议纪要、批量归类、快速迭代","cost":"AI Plus $4.99/月 · 5 小时和周限","advice":"12 月 18 日发布。适合高频短任务，先用 Low 或 Medium。免费聊天的 Auto 也可能选用轻量模型，手选 Helium 需 Plus 起。","quota":"Gemini 应用按算力扣量。AI Plus 约为免费标准额度的 2 倍。长对话、工具和推理深度都影响消耗，未见每次固定比例。","reports":["helium"],"sources":["Helium 发布","Gemini 模型","Gemini 限额","Google 月费"],"api":[1.5,7.5]},"Neon":{"access":["googlepro"],"level":"High","use":"多文档分析、复杂方案比较","cost":"AI Pro $19.99/月 · 5 小时和周限","advice":"应用中称 Gemini Neon。多步分析可选 High，比 Helium High 高 7 分，每题多约 7.7 分钟。简单改写可留给 Helium。","quota":"AI Pro 约为免费标准额度的 4 倍。和 Helium 共用 Gemini 应用额度。高档推理更费，未见稳定的跨模型倍率。","reports":["neon"],"sources":["Gemini 模型","Gemini 限额","Google 月费"],"api":[3,15]},"Opus":{"access":["claude","max"],"level":"High","use":"架构取舍、多文件重构、代码审查","cost":"Pro $20/月 · 5 小时和周限","advice":"适合需要读懂现有工程再改代码的任务。先产出修改计划和测试点，限制并行代理数，减少重复读库。","quota":"Claude 与 Claude Code 共享限额。Max $100/月，5 小时和每周额度均为 Pro 的 5 倍。长上下文和多代理会加快消耗。","reports":["opus","claude"],"sources":["Claude 月费","Claude Pro 限额","Claude Code 用量","Opus 发布"],"api":[4,20]},"Fable":{"access":["max"],"level":"High","use":"困难工程问题、长程研究验证","cost":"Pro 需另付 · Max 起可用周额的 50%","advice":"适合更便宜的模型反复失败、结果可验证的任务。High 到 Max 提升 4 分，平均每题多等 32.6 分钟。","quota":"常规规则下 Pro 需另用付费 credits，不计入推荐。Max $100/月、Ultra $200/月，Fable 系列合计最多占周额度的一半，用完切回 Opus 或另付费。促销另计。","reports":["claude","fable"],"sources":["Fable 规则","Claude 月费","Fable 发布"],"api":[8,40]},"K28":{"access":["kimi"],"level":"Low","use":"长文初筛、代码补全、小改动","cost":"Plus ¥99/月 · 5 小时和月限","advice":"Kimi Code 的 Plus 即支持最高 1M 上下文，适合先定位相关段落。常规开发先试 Low，再按结果升 High。未核实同版 AA 分数或同名官方 API 单价。","quota":"Kimi Code 有 5 小时滚动窗口，与其他会员功能共享月额度。可用 /usage 查余量。暂无当前套餐对 K3.1 Pro 的固定扣量倍数。","reports":["allegro"],"sources":["Kimi 套餐","Kimi 模型","Kimi API"],"api":null},"Kimi":{"access":["kimi"],"level":"未标档","use":"大型代码库、依赖分析、长文综合","cost":"Plus ¥99/月 · 高速版约 2 倍扣量","advice":"用标准版处理复杂依赖，先限定目录。仅支持思考模式，默认 High。AA 主表没有标出档位，不能把 43 分归给 High 或 Max。","quota":"Kimi Code 有 5 小时滚动窗口和共享月额。1M 上下文及 Highspeed 需 Pro（¥199/月）起。高速版输出约快 2–3 倍，额度约耗 2 倍。","reports":["k31","allegro"],"sources":["Kimi 套餐","Kimi 模型","Kimi API"],"api":[2,10]},"Flash":{"access":["deep"],"level":"High","use":"批量调用工具、兼容性修复、原型","cost":"API 每百万输入 $0.15–0.30 · 峰外半价","advice":"1214 加强了多步工具调用。适合可自动验收的重复任务。复杂界面建议逐屏检查，长输出要设预算。","quota":"官方 API 的 deepseek-flash 对应 1214。每百万输出高峰 $1.20、峰外 $0.60。未核实固定包月额度。新加坡时间周一至五 09–12 时、14–18 时为高峰，中国法定节假日除外。App 和第三方套餐另看各自规则。","reports":["flash"],"sources":["1214 发布","DeepSeek 费率"],"api":[0.3,1.2],"offPeak":[0.15,0.6]},"Luna":{"access":["plus"],"level":"Low","use":"字段提取、标签、格式转换","cost":"Plus $20/月 · Codex 约 350–3,000 条 / 5 小时","advice":"用于规则清楚、结果能自动检查的短任务。遇到歧义时抽出难例复核。","quota":"官方估计仅适用于 Plus 的 Codex 本地消息，另有周限。未核实可与 Sol 直接比较的用户样本。","reports":[],"sources":["Plus 月费","Codex 用量","额度规则"],"api":[0.1,0.5]}},"reports":{"codex":["12/12 · Plus 同题对照","同一提示处理 10 万条营销记录并做看板，各跑 Medium 5 分钟。Sol 和 Astra 都完成 13 项，5 小时余量分别降 2 和 4 个百分点，周余量都降 1 个点。单次读数有取整误差。","https://www.reddit.com/r/codex/comments/1yj0nph/i_tested_astra_63_vs_sol_62_at_medium_thinking/"],"astra":["12/17 · 开发者社区","一位重度用户感觉首发几天后扣量加快，未提供对照记录。帖子讨论的 3 倍用量以 6.2 Astra 为基准，不能套到 Sol 上。","https://community.openai.com/t/what-does-permanent-3x-usage-actually-mean-in-codex/1434789"],"neon":["12/18 · Google AI Pro","一位开发者在已有网页项目中让 Neon 微调一次界面，约耗 5 小时额度的 10%。原帖称近期波动很大，未控制上下文长度。","https://www.reddit.com/r/GeminiAI/comments/1ynoblr/sudden_increase_in_usage_consumption/"],"helium":["12/19 · Gemini 用户回帖","一位用户称 Helium 较低档也观察到周额度下降 1 个点。未说明套餐和请求数，不能与同帖 Neon 的 5 小时读数相除。","https://www.reddit.com/r/GeminiAI/comments/1ynoblr/sudden_increase_in_usage_consumption/"],"opus":["12/11–15 · Claude Code","有 Team 用户称 Opus Medium 半小时用完 5 小时额度，周额降 17 个点。另有人用 5.5 High 做了一天项目仍未触限。两人环境不同，前者未注明小版本。","https://www.reddit.com/r/ClaudeCode/comments/1ydq3ie/anyone_else_hitting_claudes_usage_limits_much/"],"claude":["11/10 · Pro 首发活动期间","两段时长相近的会话中，Opus 5.5 High 用了 5 小时额度的 91%，Fable 5.2 Medium 用了 68%。工作量和推理档不同，不能据此断定哪个更省，也不能沿用当时的 Pro 权益。","https://www.reddit.com/r/ClaudeCode/comments/1xt1eo1/psa_for_pro_users_trying_fable_this_week_it_uses/"],"fable":["12/17 · Ultra 用户回帖","用户估计一次繁忙的 Fable 会话约耗周额 3–5%，并提醒检查并行子任务。未说明小版本和任务规模。","https://www.reddit.com/r/ClaudeCode/comments/1ymz3k7/limit_cuts/"],"allegro":["10/25 · 旧版 Allegro 单账户","按作者拟合的 5 小时扣量系数，同量未缓存输入下 K3.1 Pro 约为 K2.8 的 1.40 倍，同量输出约 1.13 倍。作者隔天就测到系数变化，仅供旧版参考，无法推算新版月额。","https://linux.do/t/topic/3070992"],"k31":["12/06 · Kimi Plus","一位用户用 K3.1 Pro 做了几次仓库理解任务后，月用量显示已用 14%。未给起始读数、仓库规模和调用次数。","https://www.reddit.com/r/kimi/comments/1yej3fu/kimi_k31_pro_quotausage_consumption_for_coding/"],"flash":["12/14 · LINUX DO","作者让 1214 搜集资料并制作简单幻灯片，用时 16 分钟、花费 ¥1.36，成品没有动画，执行方式也偏离要求。未列账单明细，仅作单次案例。","https://linux.do/t/topic/3361350"]},"links":{"AA v5.1 方法":"https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1","Plus 月费":"https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus","Codex 用量":"https://learn.chatgpt.com/docs/pricing?codex-pricing-plans=individual","模型与档位":"https://help.openai.com/en/articles/20001354-choosing-a-model-in-chatgpt","额度规则":"https://help.openai.com/en/articles/12642688-chatgpt-rate-card-for-plus-pro-and-business","Helium 发布":"https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/","Gemini 模型":"https://support.google.com/gemini/answer/18648722?hl=en","Gemini 限额":"https://support.google.com/gemini/answer/16275805?hl=en","Google 月费":"https://gemini.google/us/subscriptions/?hl=en","Claude 月费":"https://claude.com/pricing","Claude Pro 限额":"https://support.claude.com/en/articles/8325606-what-is-the-pro-plan","Claude Code 用量":"https://support.claude.com/en/articles/14552983-models-usage-and-limits-in-claude-code","Fable 规则":"https://support.claude.com/en/articles/15424964-claude-fable-models-on-your-plan","Fable 发布":"https://www.anthropic.com/claude/fable","Opus 发布":"https://www.anthropic.com/claude/opus","Kimi 套餐":"https://www.kimi.com/resources/coding-plan","Kimi 模型":"https://www.kimi.com/code/docs/kimi-code/models.html","Kimi API":"https://platform.moonshot.ai/docs/pricing/chat","1214 发布":"https://api-docs.deepseek.com/news/news261214/","DeepSeek 费率":"https://api-docs.deepseek.com/quick_start/pricing/"}}, defaults=[]
+const $=q=>document.querySelector(q), keys=Object.keys(d.groups)
+const link=(label,url)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>'
+const source=name=>link(name,d.links[name])
+const aa=(label,slug)=>link(label,'https://artificialanalysis.ai/models/'+slug)
+const price=n=>n==null?'待核实':'$'+Number(n.toFixed(6))
+const time=n=>n==null?'—':n.toFixed(1)
+const read=id=>$('#'+id).valueAsNumber
+$('#stamp').textContent='AA v'+d.index+' · '+d.checked
+$('#method').innerHTML=source('AA v5.1 方法')+'　分数越高越好。耗时是评测每题均值，不能直接当成对话延迟。可切换到各模型最高已测分，缺失值用 — 标出。AA 档位和应用可选档位可能不同，Claude 数据采用 Default Fallback。'
 let current=0
-const plans=[$('#plus'),$('#kimi')]
-const enabled=k=>plans[Number(k==='Kimi')].checked
-function refresh(){
- $('#filter').length=1
- for(const [key,[name]] of groups)if(enabled(key))$('#filter').add(new Option(name,key))
- $('#watch').innerHTML=groups.filter(([key])=>!enabled(key)).map(([key,[name,slug,,levels]])=>'<p>'+aa(name,slug)+'　'+Object.entries(levels).map(([l,[v,t]])=>l+' '+v+' 分 / '+t+' 分钟').join(' · ')+'</p>').join('')+watch
- render()
+for(const [id,name] of Object.entries(d.plans)){
+ const label=document.createElement('label')
+ label.innerHTML='<input type="checkbox" id="'+id+'">'+name
+ $('#plans').append(label)
+ const box=$('#'+id),key='guide.v1.'+id
+ box.checked=defaults.includes(id)
+ try{box.checked=JSON.parse(localStorage.getItem(key))??box.checked}catch{}
+ box.onchange=()=>{
+  try{localStorage.setItem(key,JSON.stringify(box.checked))}catch{}
+  refresh()
+ }
 }
-
-function render(){
- let [task,k,l,h,p]=d.tasks[current]
- if(!enabled(k)){
- if(enabled('Kimi')){k='Kimi';l='Max';h='用 Kimi 处理'+task;p='先用小样本确认结果，再继续执行。重要结论请独立复核。'}
- else if(enabled('Sol')){k='Sol';l='Medium';h='日常工作，选 Sol Medium';p='适合整理材料、比较方案和多步骤问答。'}
- else k=null
+const enabled=k=>d.profiles[k].access.some(id=>$('#'+id).checked)
+function levelFor(k){
+ if(k==='Sol'&&[1,2].includes(current))return 'High'
+ if(k==='Helium'&&current===4)return 'Low'
+ if(k==='K28'&&[1,2,3].includes(current))return 'High'
+ return d.profiles[k].level
+}
+function modelRow(k,pick,open){
+ const [name,slug,credits,levels]=d.groups[k],p=d.profiles[k],level=levelFor(k)
+ const best=Object.keys(levels).filter(l=>levels[l][0]!=null).sort((a,b)=>levels[b][0]-levels[a][0])[0]
+ const shownLevel=$('#view').value==='top'?(best||'待核实'):level
+ const [score,t]=levels[shownLevel]||[null,null]
+ const rows=Object.entries(levels).map(([l,[v,m]])=>
+  '<tr class="'+(l===shownLevel?'focus':'')+'"><td>'+l+'</td><td>'+(v??'—')+'</td><td>'+time(m)+'</td></tr>').join('')
+ const notes=p.reports.map(id=>{
+  const [label,body,url]=d.reports[id]
+  return '<div class="note">'+link(label,url)+'<p>'+body+'</p></div>'
+ }).join('')
+ return '<details id="row-'+k+'" class="'+(pick?'pick':'')+'" '+(open?'open':'')+'>'+
+  '<summary class="grid"><span>'+name+'<small>'+p.use+'</small></span><span class="score">'+(score??'—')+'</span>'+
+  '<span class="time"><span class="duration">'+time(t)+'</span><small>'+shownLevel+'</small></span><span class="cost">'+p.cost+'</span></summary>'+
+  '<div class="info"><div><h3>怎么选</h3><p>'+p.advice+'</p>'+
+  (slug?'<table><thead><tr><th>评测档位</th><th>指数</th><th>分钟 / 题</th></tr></thead><tbody>'+rows+'</tbody></table>'+aa('AA 原表',slug):'')+
+  p.sources.map(source).join('')+'</div><div><h3>套餐与计费</h3><p>'+p.quota+'</p>'+
+  (credits?'<p>另购 credits 示例（1 万未缓存输入 + 1 千输出）约 '+Number((credits[0]/100+credits[2]/1000).toFixed(6))+' credits。</p>':'')+
+  (notes?'<h3>用户反馈与实测 · 个案</h3>'+notes:'')+'</div></div></details>'
+}
+function refresh(){
+ const [task,tip,order]=d.tasks[current],pick=order.find(enabled)
+ const shown=keys.filter(k=>!$('#only').checked||enabled(k))
+ const select=$('#filter'),previous=select.value
+ select.length=0
+ select.add(new Option('全部模型',''))
+ for(const k of shown)select.add(new Option(d.groups[k][0],k))
+ if(shown.includes(previous))select.value=previous
+ const expanded=Array.from(document.querySelectorAll('#models details[open]'),el=>el.id)
+ const list=select.value?[select.value]:shown
+ if(list.includes(pick))list.unshift(...list.splice(list.indexOf(pick),1))
+ $('#models').innerHTML=list.map(k=>modelRow(k,k===pick,!!select.value||expanded.includes('row-'+k))).join('')||'<p>请先勾选套餐，或关闭「只看已选套餐」。</p>'
+ const key=pick||order[0],p=d.profiles[key],level=levelFor(key)
+ const [name,,,levels]=d.groups[key],[score,t]=levels[level]
+ const title=level==='未标档'?name:name+' · '+level
+ const action=pick?'已选套餐首选':'选型参考 · 勾选上方套餐可定制'
+ $('article').innerHTML='<div><b>'+task+'　/　'+action+'</b><h2>'+title+'</h2><p>'+tip+'</p><a id="jump" href="#row-'+key+'">'+p.cost+'　<span style="white-space:nowrap">查看依据 ↓</span></a></div>'+
+  (score==null?'<aside>AA 评分待核实</aside>':'<aside><strong>'+score+' 分</strong>'+(t==null?'耗时待补':time(t)+' 分钟 / 题')+'</aside>')
+ $('#jump').onclick=e=>{
+  e.preventDefault()
+  if(!pick)$('#only').checked=false
+  select.value=''
+  refresh()
+  const item=$('#row-'+key)
+  item.open=true
+  item.scrollIntoView()
+  item.querySelector('summary').focus({preventScroll:true})
  }
- if(!k){$('article').innerHTML='<div><h2>先选择可用套餐</h2><p>选好套餐后，这里会显示任务首选。所有未选模型都可在下方观察区查看。</p></div>'}
- else{
- const [name,,,levels]=d.groups[k], [score,time]=levels[l]
- if(d.groups[k][2])$('#model').value=k
- calc()
- $('article').innerHTML='<div><b>首选　/　'+name+' · '+l+'</b><h2>'+h+'</h2><p>'+p+'</p></div><aside><strong>'+score+' 分</strong>'+time.toFixed(1)+' 分钟 / 题</aside>'
+ document.querySelectorAll('nav button').forEach((b,i)=>b.setAttribute('aria-pressed',i===current))
+}
+d.tasks.forEach(([task],i)=>{
+ const b=document.createElement('button')
+ b.textContent=task
+ b.onclick=()=>{current=i;$('#filter').value='';refresh()}
+ $('nav').append(b)
+})
+$('#view').onchange=refresh
+$('#filter').onchange=refresh
+$('#only').onchange=()=>{$('#filter').value='';refresh()}
+for(const k of keys){
+ const [name,slug,r]=d.groups[k],{api,offPeak}=d.profiles[k]
+ if(r)$('#model').add(new Option(name,k))
+ const label=offPeak?link(name,d.links['DeepSeek 费率']):slug?aa(name,slug):link(name,d.links['Kimi API'])
+ for(const rates of offPeak?[api,offPeak]:[api]){
+  const [a,b]=rates||[]
+  $('#api').innerHTML+='<tr><td>'+label+(offPeak?(rates===api?' 高峰':' 峰外'):'')+'</td><td>'+price(a)+'</td><td>'+price(b)+'</td><td>'+price(rates?a/100+b/1000:null)+'</td></tr>'
  }
- document.querySelectorAll('button').forEach((b,i)=>{b.className=i===current?'active':'';b.setAttribute('aria-pressed',i===current)})
- const rows=[]
- for(const [key,[n,s,r,ls]] of groups){
- if(!enabled(key))continue
- if($('#filter').value&&$('#filter').value!==key)continue
- for(const [level,[v,t]] of Object.entries(ls)){
- const pick=k===key&&level===l
- rows[pick?'unshift':'push']('<tr class="'+(pick?'pick':'')+'"><td>'+aa(n,s)+'</td><td>'+level+'</td><td><b>'+v+'</b><i style="--s:'+v+'%"></i></td><td>'+t.toFixed(1)+'</td><td>'+(r?'ChatGPT Plus':'Kimi')+'</td><td>'+(r?Number((r[0]/100+r[2]/1000).toFixed(5)):'不占 Plus')+'</td></tr>')
- }}
- $('tbody').innerHTML=rows.join('')||'<tr><td colspan=6>尚未选择套餐</td></tr>'
+}
+function estimate(){
+ const a=read('before'),b=read('after'),n=read('runs')
+ let value=''
+ if([a,b,n].every(Number.isFinite)){
+  if(a<0||a>100||b<0||b>a||!Number.isSafeInteger(n)||n<=0)value='请检查余量和次数'
+  else if(a===b)value='未测出变化，请增加样本'
+  else{
+   const used=(a-b)/n
+   value='每次约 '+Number(used.toPrecision(3))+' 个百分点 · 还能做约 '+Math.floor(b/used+1e-9)+' 次'
+  }
+ }
+ $('#left').textContent=value
 }
 function calc(){
- const [a,b,c]=d.groups[$('#model').value][2], [budget,cache,out]=Array.from(document.querySelectorAll('input[type=number]'),i=>i.valueAsNumber)
+ const [a,b,c]=d.groups[$('#model').value][2],budget=read('budget'),cache=read('cache'),out=read('share')
  const rate=(1-out/100)*(a+(b-a)*cache/100)+out/100*c
- $('#detail').textContent='每百万 token 费率　输入 '+a+'　缓存 '+b+'　输出 '+c+' credits'
- $('output').textContent=budget>=0&&cache>=0&&cache<=100&&out>=0&&out<=100?'≈ '+(budget*100/rate).toLocaleString('zh-CN',{maximumFractionDigits:2})+' 万 token':'请检查预算与百分比'
+ $('#detail').innerHTML='每百万 token 费率　输入 '+a+'　缓存 '+b+'　输出 '+c+' credits　'+source('额度规则')
+ $('#tokens').textContent=budget>=0&&cache>=0&&cache<=100&&out>=0&&out<=100?'≈ '+(budget*100/rate).toLocaleString('zh-CN',{maximumFractionDigits:2})+' 万 token':'请检查预算与百分比'
 }
-d.tasks.forEach(([task,key],i)=>{const b=document.createElement('button');b.textContent=task;b.onclick=()=>{current=i;$('#filter').value='';if(d.groups[key][2])$('#model').value=key;render();calc()};$('nav').append(b)})
-$('#filter').onchange=render
-document.oninput=calc
-const watch=d.watch.map(([n,s,m,p,u])=>'<p>'+aa(n,s)+'　'+m+'<br>'+p+' '+link('官方说明',u)+'</p>').join('')
-for(const [n,u] of Object.entries(d.links))$('footer').innerHTML+=link(n,u)
-plans.forEach((el,i)=>{
- el.checked=false
- try{el.checked=JSON.parse(localStorage.getItem('guide.v1.'+el.id))??el.checked}catch{}
- el.onchange=()=>{try{localStorage.setItem('guide.v1.'+el.id,JSON.stringify(el.checked))}catch{}refresh()}
-})
-refresh();calc()
-</script></html>
+$('#estimate').oninput=estimate
+$('#extra').oninput=calc
+refresh()
+calc()
+</script>
+</html>
