@@ -14,8 +14,8 @@
 运行 node build.mjs 校验并原子替换 public/index.html，同一分钟只保存第一份快照。刷新网页检查五类推荐、起步档与最高分、套餐过滤和两个计算器。浏览器冒烟测试为 history/check.cjs，需在本机有 Chrome 并能通过 NODE_PATH 加载 playwright-core。用 curl -fsS http://127.0.0.1:18762/ | cmp - public/index.html 对比。无需重载 nginx。回退时复制同结构快照到 data.json 后重建，旧结构对应源码已保存至 history/pre-research/。
 
 ## 个人工具箱发布
-model-guide-source 是工具箱仓库内的普通目录，源码和数据随外层仓库提交。pages 是独立 Git 仓库，远端 https://github.com/xuhaoyang/personal-toolbox ，GitHub Pages 使用 main 根目录，发布时单独提交和推送。
+model-guide-source 是工具箱仓库内的普通目录，源码和数据随外层仓库提交。仓库远端为 https://github.com/xuhaoyang/personal-toolbox ，GitHub Pages 发布 main 分支的 docs/ 目录。
 
-沿用 09:00 Orca 任务。发生变化时交由原 worker，在本目录维护唯一 data.json，再运行 ./publish.command。它生成本地 public/index.html 和公开 preview/，仅复制两份 HTML 到 pages 并显示差异。公开版套餐默认全关闭，本地默认只勾选 Plus 和 Kimi。公开文本仅写可公开资料，禁止在 data.json 添加私人数据。人工复查 git diff 和两份完整产物，确保没有账户、路径、聊天、密钥或无关内容。审核通过才运行 ./publish.command --push。无变化时跳过提交，若推送中断需先核对本地与远端提交后再恢复，禁止强推。
+沿用 09:00 Orca 任务。发生变化时交由原 worker，在本目录维护唯一 data.json，再运行 ./publish.command。它生成本地 public/index.html 和公开 preview/，仅复制两份 HTML 到外层仓库的 docs/ 并显示差异。公开版套餐默认全关闭，本地默认只勾选 Plus 和 Kimi。公开文本仅写可公开资料，禁止在 data.json 添加私人数据。人工复查 git diff 和两份完整产物，确保没有账户、路径、聊天、密钥或无关内容。审核通过才运行 ./publish.command --push。无变化时跳过提交，若推送中断需先核对本地与远端提交后再恢复，禁止强推。
 
-通过 gh api repos/xuhaoyang/personal-toolbox/pages/builds/latest 核对 built 与提交号。匿名 curl -qfsSL https://xuhaoyang.github.io/personal-toolbox/ 和该地址下 model-guide/，分别与 preview/index.html 和 preview/model-guide/index.html 比较，并检查本机网址。无需新调度。新增工具须单独审核并扩展发布脚本中的白名单。
+通过 gh api repos/xuhaoyang/personal-toolbox/pages/builds/latest 核对 built 与提交号。匿名 curl -qfsSL https://xuhaoyang.github.io/personal-toolbox/ 和该地址下 model-guide/，分别与 docs/index.html 和 docs/model-guide/index.html 比较，并检查本机网址。无需新调度。新增工具须单独审核并扩展发布脚本中的白名单。
