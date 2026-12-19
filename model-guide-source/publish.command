@@ -5,7 +5,7 @@ node build.mjs
 src="$PWD/preview"
 cd ..
 [[ "$(git remote get-url origin)" == 'https://github.com/xuhaoyang/personal-toolbox.git' && "$(git branch --show-current)" == main ]]
-[[ "$(git ls-files docs)" == $'docs/index.html\ndocs/model-guide/index.html' ]]
+[[ "$(git ls-files docs)" == $'docs/.nojekyll\ndocs/index.html\ndocs/model-guide/index.html' ]]
 git diff --cached --quiet -- docs/index.html docs/model-guide/index.html
 for page in index.html model-guide/index.html; do
  if ! cmp -s "$src/$page" "docs/$page"; then
