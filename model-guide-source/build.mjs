@@ -55,6 +55,7 @@ for(const [key,[name,slug,r,levels]] of Object.entries(groups)){
 for(const [title,tip,order] of tasks){assert(title&&tip);sameKeys(order)}
 assert(checked&&index&&tasks.length)
 const source=fs.readFileSync('template.html','utf8')
+ .replace('/*ACTIVE_THEME*/',()=>fs.readFileSync('../themes/soft-canvas.css','utf8'))
  .replace('<!--TOKEN_PANEL-->',()=>fs.readFileSync('token-panel.html','utf8'))
  .replace('/*TOKEN_SCRIPT*/',()=>fs.readFileSync('token-estimates.js','utf8'))
 const data=JSON.stringify({checked,index,plans,subscriptions,estimates,groups,tasks,profiles,reports,links}).replaceAll('<','\\u003c')
@@ -71,6 +72,7 @@ for(const page of [home,online])assert(!/百科全书|额度充足|订阅未确�
 fs.mkdirSync('preview/model-guide',{recursive:true})
 fs.writeFileSync('preview/index.html',home)
 fs.writeFileSync('preview/model-guide/index.html',online)
+fs.cpSync('../themes','public/themes',{recursive:true})
 fs.writeFileSync('index.tmp',html)
 fs.renameSync('index.tmp','public/index.html')
 const file='history/'+d.checked.replace(/[^0-9]/g,'')+'.json'

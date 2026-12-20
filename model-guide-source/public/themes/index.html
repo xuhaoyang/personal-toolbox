@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模型选择指南 · UI 风格实验室</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f3f3ef;color:#191b1a;font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}button,a{-webkit-tap-highlight-color:transparent}button{font:inherit}.shell{width:min(1440px,92%);margin:auto}.masthead{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid #d8d9d3}.brand{display:flex;align-items:center;gap:12px;font-weight:700;letter-spacing:.02em}.brand-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:#181a19;color:white;font-size:20px}.masthead small{color:#737771}.intro{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;padding:64px 0 40px}.eyebrow{margin:0 0 12px;color:#757a73;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}.intro h1{max-width:760px;margin:0;font-size:clamp(38px,5.5vw,76px);font-weight:650;line-height:1.08;letter-spacing:-.055em}.intro h1 span{color:#888d86}.intro-bottom{display:flex;align-items:flex-end;justify-content:space-between;gap:30px}.intro-copy{max-width:420px;margin:0 0 7px;color:#6f746d}.counter{display:flex;align-items:baseline;gap:7px;white-space:nowrap}.counter strong{font-size:42px;line-height:1;font-weight:500}.counter span{color:#777c75;font-size:13px}.styles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;padding-bottom:60px}.card{--card-bg:#fff;--card-ink:#18201e;--card-muted:#68736e;--card-accent:#16866b;--card-hero:#183e36;--card-on-hero:#fff;position:relative;display:block;width:100%;padding:0;border:1px solid #dedfd9;border-radius:20px;background:#fff;color:inherit;text-align:left;overflow:hidden;cursor:pointer;transition:transform .25s,box-shadow .25s,border-color .25s}.card:hover{transform:translateY(-5px);border-color:#b8bcb4;box-shadow:0 18px 45px #252a2112}.card:focus-visible{outline:3px solid #191b1a;outline-offset:4px}.preview{position:relative;height:310px;padding:25px 27px;background:var(--card-bg);color:var(--card-ink);overflow:hidden}.mini-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:13px;border-bottom:1px solid color-mix(in srgb,var(--card-ink) 15%,transparent);font-size:9px;font-weight:700;letter-spacing:.08em}.mini-logo{display:flex;align-items:center;gap:6px}.mini-logo:before{content:"✳";color:var(--card-accent);font-size:14px}.mini-body{padding-top:22px}.mini-kicker{margin-bottom:8px;color:var(--card-muted);font-size:8px}.mini-title{margin:0 0 15px;font-family:var(--card-font,inherit);font-size:22px;line-height:1.15;letter-spacing:-.04em}.mini-pills{display:flex;gap:5px;margin-bottom:16px}.mini-pills i{display:block;width:47px;height:15px;border:1px solid color-mix(in srgb,var(--card-ink) 15%,transparent);border-radius:var(--card-radius,6px);background:color-mix(in srgb,var(--card-bg) 80%,var(--card-ink) 4%)}.mini-pills i:first-child{border-color:var(--card-accent);background:var(--card-accent)}.mini-hero{display:flex;align-items:center;justify-content:space-between;min-height:74px;padding:14px 16px;border:var(--card-border,0) solid var(--card-ink);border-radius:var(--card-radius,10px);background:var(--card-hero);color:var(--card-on-hero);box-shadow:var(--card-shadow,none)}.mini-hero b{font-family:var(--card-font,inherit);font-size:15px}.mini-hero small{display:block;margin-top:4px;max-width:180px;opacity:.65;font-size:7px;font-weight:400}.mini-score{font-size:23px}.mini-lines{display:grid;gap:7px;margin-top:13px}.mini-lines i{display:block;height:8px;border-radius:3px;background:color-mix(in srgb,var(--card-ink) 8%,transparent)}.mini-lines i:nth-child(2){width:88%}.mini-lines i:nth-child(3){width:94%}.card-meta{display:grid;grid-template-columns:46px 1fr 30px;gap:10px;align-items:center;padding:20px 22px;background:#fff}.card-number{align-self:start;padding-top:2px;color:#92968f;font:12px/1.4 ui-monospace,monospace}.card-name{display:block;margin-bottom:3px;font-size:17px;font-weight:650;letter-spacing:-.02em}.card-desc{display:block;color:#777c75;font-size:13px}.card-arrow{display:grid;place-items:center;width:29px;height:29px;border:1px solid #e0e1dc;border-radius:50%;font-size:16px;transition:background .2s,color .2s}.card:hover .card-arrow{background:#191b1a;color:#fff}.page-footer{display:flex;justify-content:space-between;gap:20px;padding:24px 0 34px;border-top:1px solid #d8d9d3;color:#777c75;font-size:12px}.preview-ui{display:none}.previewing .gallery-ui{display:none}.previewing .preview-ui{display:flex;height:100dvh;flex-direction:column;background:#161817}.demo-bar{display:flex;align-items:center;gap:20px;min-height:76px;padding:12px 22px;background:#fff;border-bottom:1px solid #dedfd9}.back{display:flex;align-items:center;gap:7px;padding:8px 11px;border:0;background:transparent;color:#555b55;cursor:pointer}.back:hover{color:#000}.demo-info{display:flex;align-items:center;gap:12px;min-width:0}.demo-number{color:#969a94;font:12px ui-monospace,monospace}.demo-info h2{margin:0;font-size:16px;white-space:nowrap}.demo-info p{margin:0;color:#858a83;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.demo-actions{display:flex;align-items:center;gap:8px;margin-left:auto}.device{display:flex;padding:3px;border-radius:9px;background:#f0f1ed}.device button{padding:5px 10px;border:0;border-radius:6px;background:transparent;color:#777c75;font-size:12px;cursor:pointer}.device button.active{background:#fff;color:#20231f;box-shadow:0 1px 5px #00000012}.next{padding:8px 13px;border:1px solid #d9dbd5;border-radius:9px;background:white;color:#252825;cursor:pointer}.next:hover{background:#f2f3ef}.stage{display:grid;flex:1;min-height:0;place-items:center;padding:18px;background:#252825}.frame-wrap{width:100%;height:100%;overflow:hidden;background:white;box-shadow:0 10px 50px #0005;transition:width .3s,border-radius .3s}.frame-wrap.mobile{width:min(390px,100%);border:7px solid #0e100f;border-radius:28px}.frame-wrap iframe{display:block;width:100%;height:100%;border:0;background:white}
+.card[data-theme=swiss]{--card-bg:#f4f2ec;--card-ink:#171714;--card-accent:#ee5038;--card-hero:#e7e3da;--card-on-hero:#171714;--card-radius:0px;--card-font:Arial,sans-serif}.card[data-theme=terminal]{--card-bg:#0b1219;--card-ink:#d6f7ed;--card-muted:#70998c;--card-accent:#55f6bf;--card-hero:#10251f;--card-on-hero:#b9ffe8;--card-radius:3px;--card-font:ui-monospace,monospace}.card[data-theme=editorial]{--card-bg:#f4ead8;--card-ink:#3c2b22;--card-muted:#8b7464;--card-accent:#b95032;--card-hero:#783b2b;--card-on-hero:#fff4df;--card-radius:2px;--card-font:Georgia,serif}.card[data-theme=glass]{--card-bg:#17152d;--card-ink:#eeecff;--card-muted:#aaa4ca;--card-accent:#aa8cff;--card-hero:linear-gradient(120deg,#6747b9,#275e8c);--card-on-hero:#fff;--card-radius:16px;--card-font:"Segoe UI",sans-serif}.card[data-theme=soft]{--card-bg:#f1eff8;--card-ink:#3b3651;--card-muted:#8b84a1;--card-accent:#7968d8;--card-hero:#dcd5fa;--card-on-hero:#403667;--card-radius:22px;--card-shadow:0 8px 20px #7060a31c}.card[data-theme=brutal]{--card-bg:#ffe85b;--card-ink:#111;--card-muted:#4e471c;--card-accent:#111;--card-hero:#ff694f;--card-on-hero:#111;--card-radius:0px;--card-border:2px;--card-shadow:5px 5px 0 #111;--card-font:Arial Black,sans-serif}.card[data-theme=botanical]{--card-bg:#eef1e5;--card-ink:#263e30;--card-muted:#6f8374;--card-accent:#52785b;--card-hero:#31563e;--card-on-hero:#f3f3dc;--card-radius:20px 20px 5px 20px;--card-font:Georgia,"Songti SC",serif}.card[data-theme=cobalt]{--card-bg:#f3f6fb;--card-ink:#152b4c;--card-muted:#657892;--card-accent:#2764e7;--card-hero:#174fb8;--card-on-hero:#fff;--card-radius:8px;--card-font:"Segoe UI",sans-serif}.card[data-theme=zen]{--card-bg:#f5f2eb;--card-ink:#34322d;--card-muted:#8d877c;--card-accent:#876f52;--card-hero:#ded8ca;--card-on-hero:#3f3a31;--card-radius:0px;--card-font:"Songti SC",serif}.card[data-theme=neon]{--card-bg:#111113;--card-ink:#f4f4ef;--card-muted:#96968f;--card-accent:#d7ff45;--card-hero:#d7ff45;--card-on-hero:#131409;--card-radius:14px;--card-font:Arial,sans-serif}
+@media(min-width:1100px){.styles{grid-template-columns:repeat(2,minmax(0,1fr))}.preview{height:340px}}@media(max-width:760px){.shell{width:min(94%,620px)}.masthead{padding:18px 0}.masthead small{display:none}.intro{display:block;padding:40px 0 28px}.intro h1{font-size:43px}.intro-bottom{align-items:flex-start;margin-top:22px}.intro-copy{font-size:13px}.counter strong{font-size:30px}.styles{grid-template-columns:1fr;gap:18px}.preview{height:290px}.card-meta{padding:17px}.demo-bar{flex-wrap:wrap;gap:6px 12px;padding:9px 12px}.demo-info{order:3;width:100%}.demo-info p{display:none}.demo-actions{gap:4px}.back{padding-left:2px}.stage{padding:8px}.page-footer{display:block}.page-footer span{display:block;margin-top:5px}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="gallery-ui">
+<header class="masthead shell"><div class="brand"><span class="brand-mark">✳</span>UI 风格实验室</div><small>模型选择指南 / 视觉提案</small></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">10 DIRECTIONS · ONE REAL PRODUCT</p><h1>同一个工具，<br><span>十种性格。</span></h1></div><div class="intro-bottom"><p class="intro-copy">点击任意方案，在真实页面上切换任务、筛选套餐和使用计算器。选定方向后，再精修字体、间距与组件细节。</p><div class="counter"><strong>10</strong><span>套可交互<br>完整 Demo</span></div></div></section>
+<div class="styles" id="styles"></div>
+</main>
+<footer class="page-footer shell"><div>内容、数据和交互与原页面保持一致，仅探索视觉表现。</div><span>选择编号或风格名称即可，无需现在决定所有细节。</span></footer>
+</div>
+<div class="preview-ui">
+<header class="demo-bar"><button class="back" id="back" aria-label="返回风格列表">← <span>全部风格</span></button><div class="demo-info"><span class="demo-number" id="demoNumber"></span><div><h2 id="demoName"></h2><p id="demoDesc"></p></div></div><div class="demo-actions"><div class="device" aria-label="预览尺寸"><button id="desktop" class="active" aria-pressed="true">桌面</button><button id="mobile" aria-pressed="false">手机</button></div><button class="next" id="next">下一套 →</button></div></header>
+<main class="stage"><div class="frame-wrap" id="frameWrap"><iframe id="demoFrame" title="模型选择指南样式预览"></iframe></div></main>
+</div>
+<script>
+const themes=[
+ {id:'swiss',name:'瑞士极简',en:'Swiss Precision',desc:'理性网格、黑白灰与朱红点缀，干净直接'},
+ {id:'terminal',name:'暗夜控制台',en:'Midnight Console',desc:'开发者工具气质，深色界面与薄荷绿数据'},
+ {id:'editorial',name:'杂志纸感',en:'Warm Editorial',desc:'衬线标题、暖纸底色，像一本精心编排的杂志'},
+ {id:'glass',name:'极光玻璃',en:'Aurora Glass',desc:'紫蓝渐变、半透明面板，轻盈的未来感'},
+ {id:'soft',name:'柔和卡片',en:'Soft Canvas',desc:'淡紫灰、大圆角和柔软阴影，友好且无压力'},
+ {id:'brutal',name:'粗野主义',en:'Bold Brutalism',desc:'高饱和黄、粗边框与硬阴影，强烈而有趣'},
+ {id:'botanical',name:'自然绿植',en:'Modern Botanical',desc:'苔藓绿与植物色阶，沉静、自然、有呼吸感'},
+ {id:'cobalt',name:'专业钴蓝',en:'Cobalt Professional',desc:'企业级数据工具，高密度、清晰、可信赖'},
+ {id:'zen',name:'日式留白',en:'Quiet Zen',desc:'米白、墨色与大量留白，克制而专注'},
+ {id:'neon',name:'霓虹潮流',en:'Neon Pop',desc:'黑色画布、荧光黄绿，年轻且有冲击力'}
+]
+const $=q=>document.querySelector(q)
+$('#styles').innerHTML=themes.map((t,i)=>`<button class="card" data-theme="${t.id}" data-index="${i}" aria-label="预览 ${i+1}：${t.name}"><div class="preview"><div class="mini-top"><span class="mini-logo">模型选择指南</span><span>AA INDEX / LIVE</span></div><div class="mini-body"><div class="mini-kicker">${String(i+1).padStart(2,'0')} — ${t.en.toUpperCase()}</div><h3 class="mini-title">今天要做什么？</h3><div class="mini-pills"><i></i><i></i><i></i><i></i></div><div class="mini-hero"><div><b>Claude Fable · High</b><small>复杂编程 / 已选套餐首选</small></div><span class="mini-score">62</span></div><div class="mini-lines"><i></i><i></i><i></i></div></div></div><div class="card-meta"><span class="card-number">${String(i+1).padStart(2,'0')}</span><div><span class="card-name">${t.name} · ${t.en}</span><span class="card-desc">${t.desc}</span></div><span class="card-arrow">↗</span></div></button>`).join('')
+let current=0
+function applyTheme(){
+ const frame=$('#demoFrame'),doc=frame.contentDocument
+ if(!doc||!doc.documentElement)return
+ doc.documentElement.dataset.theme=themes[current].id
+ let link=doc.querySelector('#demo-theme')
+ if(!link){link=doc.createElement('link');link.id='demo-theme';link.rel='stylesheet';doc.head.append(link)}
+ link.href=new URL('themes.css',location.href).href
+ doc.documentElement.style.colorScheme=['terminal','glass','neon'].includes(themes[current].id)?'dark':'light'
+ doc.defaultView.scrollTo(0,0)
+}
+function openTheme(i){
+ current=(i+themes.length)%themes.length
+ const t=themes[current]
+ document.body.classList.add('previewing')
+ $('#demoNumber').textContent=String(current+1).padStart(2,'0')+' / 10'
+ $('#demoName').textContent=t.name+' · '+t.en
+ $('#demoDesc').textContent=t.desc
+ history.replaceState(null,'','#'+t.id)
+ const frame=$('#demoFrame')
+ frame.onload=applyTheme
+ if(!frame.src)frame.src='../index.html'
+ else if(frame.contentDocument?.documentElement.dataset.theme!==t.id)applyTheme()
+ document.title=t.name+' · UI 风格实验室'
+}
+function closePreview(){
+ document.body.classList.remove('previewing')
+ history.replaceState(null,'',location.pathname)
+ document.title='模型选择指南 · UI 风格实验室'
+}
+$('#styles').onclick=e=>{const card=e.target.closest('.card');if(card)openTheme(Number(card.dataset.index))}
+$('#back').onclick=closePreview
+$('#next').onclick=()=>openTheme(current+1)
+function setDevice(mobile){
+ $('#frameWrap').classList.toggle('mobile',mobile)
+ $('#desktop').classList.toggle('active',!mobile);$('#mobile').classList.toggle('active',mobile)
+ $('#desktop').setAttribute('aria-pressed',String(!mobile));$('#mobile').setAttribute('aria-pressed',String(mobile))
+}
+$('#desktop').onclick=()=>setDevice(false)
+$('#mobile').onclick=()=>setDevice(true)
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('previewing'))closePreview()})
+addEventListener('hashchange',()=>{const index=themes.findIndex(t=>t.id===location.hash.slice(1));if(index>=0)openTheme(index);else if(document.body.classList.contains('previewing'))closePreview()})
+const initial=themes.findIndex(t=>t.id===location.hash.slice(1))
+if(initial>=0)openTheme(initial)
+</script>
+</body>
+</html>
