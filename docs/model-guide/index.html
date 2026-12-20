@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="soft">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>模型选择指南</title>
@@ -175,6 +175,67 @@ footer{padding-top:6px}
  #quota h2{font-size:19px}
  #quota .method{padding:8px}
 }
+html[data-theme=soft]{
+ --bg:#f0eef6;--surface:#faf9fd;--surface-2:#eeebf5;--ink:#3d3850;--muted:#837c95;--line:#e4e0ed;--accent:#7563cf;--accent-soft:#e6e0fa;--on-accent:#fff;--hero:linear-gradient(130deg,#dcd4fa,#c9dcf2);--hero-ink:#40375f;--hero-muted:#655b7d;--hero-accent:#59499f;--hero-border:#fff8;--radius:27px;--control-radius:14px;--shadow:0 12px 32px #4c3e7910;--font:15px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;--display:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif;scroll-behavior:smooth
+}
+html[data-theme=soft] body{max-width:1180px;background:var(--bg);color:var(--ink);font:var(--font);font-variant-numeric:tabular-nums;transition:background .25s,color .25s}
+html[data-theme=soft] header{border:0}
+html[data-theme=soft] header b{color:var(--ink);font-family:var(--display)}
+html[data-theme=soft] header b:before{content:"✿";color:var(--accent)}
+html[data-theme=soft] h1,html[data-theme=soft] h2,html[data-theme=soft] h3{font-family:var(--display);color:var(--ink)}
+html[data-theme=soft] h1{margin:36px 0 18px;font-size:clamp(36px,5vw,56px);font-weight:700;letter-spacing:-.055em}
+html[data-theme=soft] p,html[data-theme=soft] label,html[data-theme=soft] small,html[data-theme=soft] footer,html[data-theme=soft] .kind,html[data-theme=soft] .metric{color:var(--muted)}
+html[data-theme=soft] a{color:var(--accent)}
+html[data-theme=soft] section,html[data-theme=soft] article{border:1px solid #ffffffb0;border-radius:var(--radius);background:var(--surface);box-shadow:var(--shadow)}
+html[data-theme=soft] article{border-color:var(--hero-border);background:var(--hero);color:var(--hero-ink);padding:32px 36px;box-shadow:var(--shadow)}
+html[data-theme=soft] article h2{color:var(--hero-ink);font-size:clamp(27px,3.6vw,40px);font-weight:700}
+html[data-theme=soft] article b{color:var(--hero-accent)}
+html[data-theme=soft] article p{color:var(--hero-muted)}
+html[data-theme=soft] article a{color:var(--hero-accent)}
+html[data-theme=soft] aside{border-color:#40375f30}
+html[data-theme=soft] aside strong{color:var(--hero-ink)}
+html[data-theme=soft] button,html[data-theme=soft] select,html[data-theme=soft] input[type=number]{border:1px solid var(--line);border-radius:var(--control-radius);background:var(--surface);color:var(--ink)}
+html[data-theme=soft] button:hover,html[data-theme=soft] select:hover{border-color:var(--accent)}
+html[data-theme=soft] button[aria-pressed=true]{border-color:var(--accent);background:var(--accent);color:var(--on-accent)}
+html[data-theme=soft] input[type=checkbox]{accent-color:var(--accent)}
+html[data-theme=soft] input[type=number]{box-shadow:inset 0 2px 4px #43366008}
+html[data-theme=soft] #plans label,html[data-theme=soft] #routes label{color:var(--ink)}
+html[data-theme=soft] #tabs{gap:26px;border:0;border-radius:16px;background:#e9e5f1;padding:0 14px}
+html[data-theme=soft] #tabs a{color:var(--muted)}
+html[data-theme=soft] #tabs a[aria-current=page]{border-color:var(--accent);color:var(--accent)}
+html[data-theme=soft] nav{gap:10px}
+html[data-theme=soft] nav button{padding:9px 18px;border:0;border-radius:999px;background:#e5e1ee;color:#6d6580;box-shadow:inset 0 1px 2px #4e41630c}
+html[data-theme=soft] nav button[aria-pressed=true]{background:var(--accent);box-shadow:0 6px 14px #7563cf35}
+html[data-theme=soft] details{border:0;margin:7px 0;border-radius:17px;background:#f3f1f8;overflow:hidden}
+html[data-theme=soft] summary{color:var(--ink)}
+html[data-theme=soft] summary:after{color:var(--accent)}
+html[data-theme=soft] summary:hover,html[data-theme=soft] details[open]>summary{background:#ebe7f4}
+html[data-theme=soft] .pick>summary{background:#e5def9}
+html[data-theme=soft] .info{padding:16px 22px 22px}
+html[data-theme=soft] .grid.head{border-radius:14px;background:var(--surface-2);color:var(--muted)}
+html[data-theme=soft] .score,html[data-theme=soft] output,html[data-theme=soft] #quota .month{color:var(--accent)}
+html[data-theme=soft] th{color:var(--muted)}
+html[data-theme=soft] th,html[data-theme=soft] td{border-color:var(--line)}
+html[data-theme=soft] tr.focus{background:var(--accent-soft)}
+html[data-theme=soft] .note{border-color:var(--accent);background:var(--surface-2)}
+html[data-theme=soft] #estimate{border-color:var(--line);background:var(--surface-2)}
+html[data-theme=soft] #compare>summary,html[data-theme=soft] #compare .summary{color:var(--accent)}
+html[data-theme=soft] #extra details{background:transparent}
+html[data-theme=soft] #quota .settings{border:1px solid var(--line);background:var(--surface-2)}
+html[data-theme=soft] #quota .sample{border-color:var(--accent)}
+html[data-theme=soft] #quota .shortcuts button{color:var(--accent);background:transparent}
+html[data-theme=soft] #quota .method,html[data-theme=soft] #quota .group,html[data-theme=soft] #quota .calibrate{background:var(--surface-2)}
+html[data-theme=soft] #quota .group{color:var(--ink)}
+html[data-theme=soft] ::selection{background:var(--accent);color:var(--on-accent)}
+html[data-theme=soft] :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+@media(max-width:800px){
+ html[data-theme=soft] body{padding-inline:14px}
+ html[data-theme=soft] section,html[data-theme=soft] article{padding:18px}
+ html[data-theme=soft] h1{letter-spacing:-.035em}
+ html[data-theme=soft] details{border-radius:14px}
+}
+@media(prefers-reduced-motion:reduce){html[data-theme=soft]{scroll-behavior:auto}html[data-theme=soft] *{transition:none!important}}
+
 </style>
 <header><a href="../">← 个人工具箱</a><b>模型选择指南</b><small id="stamp"></small></header>
 <main>
