@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 process.chdir(import.meta.dirname)
 const raw=fs.readFileSync('data.json','utf8'), d=JSON.parse(raw)
 const {checked,index,plans,subscriptions,estimates,groups,tasks,profiles,reports,links}=d
-const keys=['Sol','Astra','Luna','Kimi','K28','Neon','Helium','Opus','Fable','Flash']
+const keys=['Sol','Sol61','Astra','Luna','Kimi','K28','Neon','Helium','Opus','Fable','Flash']
 const sameKeys=list=>assert.deepEqual([...list].sort(),[...keys].sort())
 sameKeys(Object.keys(groups))
 sameKeys(Object.keys(profiles))
@@ -39,7 +39,7 @@ for(const [id,provider] of Object.entries(subscriptions)){
 for(const [key,[name,slug,r,levels]] of Object.entries(groups)){
  const p=profiles[key]
  assert(name&&(slug===null||/^[a-z0-9-]+$/.test(slug)))
- if(['Sol','Astra','Luna'].includes(key))prices(r,3)
+ if(['Sol','Sol61','Astra','Luna'].includes(key))prices(r,3)
  else assert.equal(r,null)
  if(p.api!==null)prices(p.api,2)
  if(p.offPeak)prices(p.offPeak,2)
